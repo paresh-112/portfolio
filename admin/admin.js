@@ -564,8 +564,8 @@
         ['Graphite', '#334155', '#0f766e']
     ];
 
-    const FONTS = ['Instrument Serif', 'Fraunces', 'Bricolage Grotesque', 'Space Grotesk', 'Sora', 'Outfit'];
-    const FONT_WEIGHTS = { 'Instrument Serif': 400, 'Fraunces': 600 };
+    const FONTS = ['Geist', 'Instrument Serif', 'Fraunces', 'Bricolage Grotesque', 'Space Grotesk', 'Sora', 'Outfit'];
+    const FONT_WEIGHTS = { 'Geist': 650, 'Instrument Serif': 400, 'Fraunces': 600 };
 
     function renderTheme() {
         const colorInput = (key, label) => {

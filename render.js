@@ -10,10 +10,11 @@
     const DRAFT_KEY = 'portfolio-admin-draft';
     const DEFAULT_PRIMARY = '#4f46e5';
     const DEFAULT_SECONDARY = '#0f766e';
-    const DEFAULT_FONT = 'Instrument Serif';
+    const DEFAULT_FONT = 'Geist';
     // Display weight per font: the serifs are drawn light, the grotesks bold
-    const FONT_WEIGHTS = { 'Instrument Serif': 400, 'Fraunces': 600 };
+    const FONT_WEIGHTS = { 'Geist': 650, 'Instrument Serif': 400, 'Fraunces': 600 };
     const HEADING_FONTS = {
+        'Geist': 'Geist:wght@500;600;700',
         'Instrument Serif': 'Instrument+Serif:ital@0;1',
         'Bricolage Grotesque': 'Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800',
         'Space Grotesk': 'Space+Grotesk:wght@500;600;700',
@@ -133,14 +134,12 @@
     }
 
     // ---------- section helpers ----------
-    function sectionHead(cfg, number, extraNote) {
-        const indexLabel = `<span class="section-number">${String(number).padStart(2, '0')} — </span>${esc(cfg.index || cfg.label)}`;
-        const sub = cfg.subheading && !extraNote ? `<br><span class="muted-title">${esc(cfg.subheading)}</span>` : '';
-        const note = extraNote && cfg.subheading ? `<p class="section-note">${esc(cfg.subheading)}</p>` : '';
+    function sectionHead(cfg, number) {
+        const indexLabel = `<span class="section-number">${String(number).padStart(2, '0')}</span>${esc(cfg.index || cfg.label)}`;
         return `<header class="section-head reveal">
                     <p class="section-index">${indexLabel}</p>
-                    <h2 class="section-title">${esc(cfg.heading)}${sub}</h2>
-                    ${note}
+                    <h2 class="section-title">${esc(cfg.heading)}</h2>
+                    ${cfg.subheading ? `<p class="section-sub">${esc(cfg.subheading)}</p>` : ''}
                 </header>`;
     }
 
@@ -170,43 +169,28 @@
         const nameParts = String(p.name || '').trim().split(/\s+/);
         const first = nameParts.shift() || '';
         const rest = nameParts.join(' ');
-        const roles = list(p.roles).filter(Boolean);
-        const shownRoles = roles.length ? roles : [p.role].filter(Boolean);
+
+        // One line on what he does: the role, then the headline ("I build AI that ships.") with its last word in colour
+        const headline = [p.headlineTop, p.headlineBottom].filter(Boolean).map(esc).join(' ');
+        const accent = p.headlineAccent ? ` <em>${esc(p.headlineAccent)}</em>` : '';
+        const github = safeUrl(p.github);
+        const linkedin = safeUrl(p.linkedin);
 
         document.getElementById('heroCopy').innerHTML = `
-            <p class="hero-meta">
-                ${p.openToWork !== false && p.status ? `<span class="meta-status"><span class="pulse-dot"></span>${esc(p.status)}</span>` : ''}
-                ${p.location ? `<span class="meta-sep">/</span><span>${esc(p.location)}${p.locationNote ? ` · ${esc(String(p.locationNote).split('·')[0].trim())}` : ''}</span>` : ''}
-            </p>
-            <p class="hero-hello">Hi, I'm</p>
-            <h1 class="hero-name">
-                <span class="name-first word">${esc(first)}</span>
-                ${rest ? `<span class="name-last word">${esc(rest)}</span>` : ''}
-            </h1>
-            ${shownRoles.length ? `
-            <p class="hero-role"><span class="role-caret">&gt;</span> <span id="heroRole">${esc(shownRoles[0])}</span></p>
-            ${shownRoles.length > 1 ? `<ol class="role-bars" aria-hidden="true">${shownRoles.map((r, i) => `
-                <li${i === 0 ? ' class="active"' : ''} data-role="${esc(r)}"><span class="bar"><i></i></span>${esc(r)}</li>`).join('')}
-            </ol>` : ''}` : ''}
+            ${p.openToWork !== false && p.status ? `<p class="hero-status"><span class="pulse-dot"></span>${esc(p.status)}</p>` : ''}
+            <h1 class="hero-name">${esc(first)}${rest ? ` <span class="name-last">${esc(rest)}</span>` : ''}</h1>
+            <p class="hero-tagline">${p.role ? `<span class="hero-role">${esc(p.role)}.</span> ` : ''}${headline}${accent}</p>
             <p class="hero-lede">${rich(p.lede)}</p>
             <div class="hero-actions">
                 ${data.sections?.projects?.show !== false ? '<a href="#projects" class="btn btn-primary">See my work <i class="fas fa-arrow-right"></i></a>' : ''}
                 <button type="button" class="btn btn-ghost" data-open-chat><i class="fas fa-wand-magic-sparkles"></i> Ask my AI</button>
                 ${resume ? `<a href="${esc(resume)}" download="${esc(resumeName)}" class="btn btn-ghost" data-resume><i class="fas fa-file-arrow-down"></i> Résumé</a>` : ''}
+                ${linkedin ? `<a href="${esc(linkedin)}" class="btn btn-icon" rel="me noopener" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>` : ''}
+                ${github ? `<a href="${esc(github)}" class="btn btn-icon" rel="me noopener" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>` : ''}
             </div>
             ${list(p.stats).length ? `<ul class="hero-stats" aria-label="At a glance">${list(p.stats).map((s) => `
                 <li><strong data-count="${Number(s.value) || 0}" data-suffix="${esc(s.suffix)}">${esc(s.value)}${esc(s.suffix)}</strong><span>${esc(s.label)}</span></li>`).join('')}
             </ul>` : ''}`;
-
-        // The headline moves to the statement section, split into words for the scroll reveal
-        const words = (text, cls = '') => String(text || '').split(/\s+/).filter(Boolean)
-            .map((w) => `<span class="sw${cls}">${esc(w)}</span>`).join(' ');
-        document.getElementById('statementCopy').innerHTML = `
-            <p class="section-index"><span class="section-number">00 — </span>${esc(p.role || 'What I do')}</p>
-            <h2 class="statement-title">
-                <span class="statement-line">${words(p.headlineTop)}</span>
-                <span class="statement-line">${words(p.headlineBottom)} ${words(p.headlineAccent, ' accent-word')}</span>
-            </h2>`;
 
         document.getElementById('demoProject').textContent = firstRun.project;
         document.getElementById('demoQuery').textContent = firstRun.query;
@@ -214,16 +198,7 @@
             .map((ic, i) => `<li data-step="${i}"><span class="step-icon"><i class="fas ${ic}"></i></span><span class="step-label">${esc(list(firstRun.steps)[i])}</span><span class="step-ms"></span></li>`)
             .join('');
         document.querySelector('.agent-demo').hidden = !list(data.demo).length;
-        document.querySelector('.statement-inner').classList.toggle('no-demo', !list(data.demo).length);
-    }
-
-    function renderMarquee(data) {
-        const band = document.querySelector('.marquee-band');
-        const items = list(data.marquee);
-        band.hidden = !items.length;
-        band.querySelector('.marquee-track').innerHTML = items
-            .map((m) => `<li><i class="${esc(icon(m.icon))}"></i> ${esc(m.label)}</li>`)
-            .join('');
+        document.querySelector('.hero-inner').classList.toggle('no-demo', !list(data.demo).length);
     }
 
     function renderAbout(data, cfg, n) {
@@ -299,30 +274,32 @@
         const featured = list(data.projects?.featured);
         const more = list(data.projects?.more);
         return `<div class="container">
-            ${sectionHead(cfg, n, true)}
+            ${sectionHead(cfg, n)}
             <div class="featured-list">
                 ${featured.map((pr) => {
                     const id = slug(pr.id || pr.name);
                     return `
                 <article class="featured-card reveal" data-tone="${tone(pr.tone)}" id="${esc(id)}">
                     <div class="featured-side">
-                        <div class="featured-icon"><i class="${esc(icon(pr.icon))}"></i></div>
-                        ${pr.status ? `<span class="featured-status"><span class="pulse-dot"></span> ${esc(pr.status)}</span>` : ''}
+                        <div class="featured-head">
+                            <span class="featured-icon"><i class="${esc(icon(pr.icon))}"></i></span>
+                            ${pr.status ? `<span class="featured-status"><span class="pulse-dot"></span> ${esc(pr.status)}</span>` : ''}
+                        </div>
                         <h3>${esc(pr.name)}</h3>
                         <p class="featured-tagline">${esc(pr.tagline)}</p>
+                        ${pr.intro ? `<p class="featured-intro">${rich(pr.intro)}</p>` : ''}
                         ${tags(pr.tags)}
                     </div>
                     <div class="featured-main">
                         <div class="view-toggle" role="tablist" aria-label="${esc(pr.name)} details">
-                            <button class="view-btn active" data-view="business" role="tab" aria-selected="true"><i class="fas fa-briefcase"></i> Business impact</button>
-                            <button class="view-btn" data-view="technical" role="tab" aria-selected="false"><i class="fas fa-microchip"></i> Under the hood</button>
+                            <button class="view-btn active" data-view="business" role="tab" aria-selected="true" id="${esc(id)}-tab-business" aria-controls="${esc(id)}-business"><i class="fas fa-briefcase"></i> Business impact</button>
+                            <button class="view-btn" data-view="technical" role="tab" aria-selected="false" id="${esc(id)}-tab-technical" aria-controls="${esc(id)}-technical"><i class="fas fa-microchip"></i> Under the hood</button>
                         </div>
                         <div class="view-panes">
-                            <div class="view-pane active" data-pane="business" role="tabpanel">
-                                ${pr.intro ? `<p>${rich(pr.intro)}</p>` : ''}
+                            <div class="view-pane active" data-pane="business" role="tabpanel" id="${esc(id)}-business" aria-labelledby="${esc(id)}-tab-business">
                                 ${bullets(pr.business)}
                             </div>
-                            <div class="view-pane" data-pane="technical" role="tabpanel">
+                            <div class="view-pane" data-pane="technical" role="tabpanel" id="${esc(id)}-technical" aria-labelledby="${esc(id)}-tab-technical">
                                 ${bullets(pr.technical)}
                             </div>
                         </div>
@@ -333,7 +310,7 @@
             ${more.length ? `
             <div class="more-head reveal">
                 <h3 class="more-title">${esc(cfg.moreHeading)}</h3>
-                ${cfg.moreSubheading ? `<p class="section-note">${esc(cfg.moreSubheading)}</p>` : ''}
+                ${cfg.moreSubheading ? `<p class="section-sub">${esc(cfg.moreSubheading)}</p>` : ''}
             </div>
             <div class="bento projects-bento">
                 ${more.map((pr) => `
@@ -371,7 +348,7 @@
         return `<div class="container">
             <div class="contact-panel reveal">
                 <div class="contact-copy">
-                    <p class="section-index"><span class="section-number">${String(n).padStart(2, '0')} — </span>${esc(cfg.index || cfg.label)}</p>
+                    <p class="section-index"><span class="section-number">${String(n).padStart(2, '0')}</span>${esc(cfg.index || cfg.label)}</p>
                     <h2 class="contact-title">${esc(cfg.heading)}</h2>
                     ${cfg.subheading ? `<p class="contact-lede">${esc(cfg.subheading)}</p>` : ''}
                     ${email ? `<button type="button" class="email-copy" id="copyEmail" data-email="${esc(email)}">
@@ -399,6 +376,34 @@
         </div>`;
     }
 
+    // NikharAI has its own pages (/nikharai/); this band introduces it after the work.
+    function renderProduct() {
+        const el = document.getElementById('product');
+        if (!el) return;
+        el.innerHTML = `<div class="container">
+            <div class="product-card reveal">
+                <div class="product-copy">
+                    <p class="section-index"><span class="product-badge">New</span>Side project · free for Mac</p>
+                    <h2 class="product-title">NikharAI</h2>
+                    <p class="product-lede">Type it your way, send it in clear English. A Mac app I built that turns rough Hinglish and Gujarati into clear prompts for AI coding agents, checks your English, drafts replies and explains any word in your language. A small model runs on your Mac, so NikharAI never sends your text anywhere.</p>
+                    <ul class="product-points">
+                        <li><i class="fas fa-check"></i> Free, no account</li>
+                        <li><i class="fas fa-check"></i> Runs on your Mac</li>
+                        <li><i class="fas fa-check"></i> Hindi · Gujarati · English</li>
+                    </ul>
+                    <div class="product-actions">
+                        <a class="btn btn-primary" href="/nikharai/">See NikharAI <i class="fas fa-arrow-right"></i></a>
+                        <a class="btn btn-ghost" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg"><i class="fab fa-apple"></i> Download for Mac</a>
+                    </div>
+                </div>
+                <figure class="product-shot">
+                    <img src="/nikharai/assets/suggestions-fixed.png" width="460" height="308" loading="lazy" decoding="async"
+                         alt="NikharAI's card beside a selected sentence, with the corrected sentence, a shorter one and a clearer one.">
+                </figure>
+            </div>
+        </div>`;
+    }
+
     function renderFooter(data) {
         const p = data.profile || {};
         const email = String(p.email || '').trim();
@@ -412,11 +417,12 @@
         ].join('');
     }
 
+    // Page order: the work first, then where and how he works.
     const SECTION_RENDERERS = {
+        projects: renderProjects,
+        experience: renderExperience,
         about: renderAbout,
         skills: renderSkills,
-        experience: renderExperience,
-        projects: renderProjects,
         education: renderEducation,
         contact: renderContact
     };
@@ -431,7 +437,7 @@
         applyMeta(data.meta);
         renderNav(data, shown);
         renderHero(data);
-        renderMarquee(data);
+        renderProduct();
 
         Object.keys(SECTION_RENDERERS).forEach((key) => {
             const el = document.getElementById(key);
@@ -447,12 +453,10 @@
     }
 
     function startPageScript() {
-        ['script.js', 'space.js'].forEach((src) => {
-            const script = document.createElement('script');
-            script.src = src;
-            script.async = false; // run in order: page script, then the 3D background
-            document.body.appendChild(script);
-        });
+        const script = document.createElement('script');
+        script.src = 'script.js';
+        script.async = false;
+        document.body.appendChild(script);
     }
 
     function showPreviewBanner() {
