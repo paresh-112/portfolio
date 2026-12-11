@@ -153,9 +153,11 @@
         document.querySelector('.brand-mark').textContent = p.initials || '';
         document.querySelector('.brand-name').innerHTML = `${esc(p.shortName || p.name)}<span class="brand-dot">.</span>`;
         document.querySelector('.nav-brand').setAttribute('aria-label', `${p.name || ''} — home`);
+        // Sections of this page, then NikharAI: a product with its own pages (/nikharai/), not a section here.
         document.getElementById('navMenu').innerHTML = shown
             .map(({ key, cfg }) => `<li><a href="#${key}" class="nav-link">${esc(cfg.label)}</a></li>`)
-            .join('');
+            .join('')
+            + '<li><a href="/nikharai/" class="nav-link nav-product" title="NikharAI, a free Mac app I built">NikharAI<span class="nav-new">New</span></a></li>';
         document.querySelector('.nav-cta').hidden = !data.sections?.contact?.show;
     }
 

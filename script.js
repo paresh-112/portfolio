@@ -35,7 +35,8 @@ document.addEventListener('click', (e) => {
 // ============ Scroll: progress bar, nav shadow, back-to-top, active link ============
 const scrollProgress = document.getElementById('scrollProgress');
 const backToTop = document.getElementById('backToTop');
-const navSections = [...document.querySelectorAll('.nav-menu .nav-link')]
+// Only links to sections of this page: the NikharAI tab opens a page of its own.
+const navSections = [...document.querySelectorAll('.nav-menu .nav-link[href^="#"]')]
     .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
     .filter(({ section }) => section);
 
@@ -413,13 +414,14 @@ const SECTION_ICONS = {
 // Built from what was actually rendered, so hidden sections and projects
 // edited in the admin never leave dead entries behind.
 const CMDK_ITEMS = [
-    ...[...document.querySelectorAll('.nav-menu .nav-link')].map((link) => {
+    ...[...document.querySelectorAll('.nav-menu .nav-link[href^="#"]')].map((link) => {
         const id = link.getAttribute('href').slice(1);
         return { group: 'Sections', label: link.textContent, icon: SECTION_ICONS[id] || 'fas fa-hashtag', keywords: id, run: () => scrollToTarget(`#${id}`) };
     }),
     ...[...(SITE_DATA.projects?.featured || []), ...(SITE_DATA.projects?.more || [])]
         .filter((pr) => document.getElementById(toSlug(pr.id || pr.name)))
         .map((pr) => ({ group: 'Projects', label: pr.name, hint: pr.tagline, icon: pr.icon || 'fas fa-folder', run: () => scrollToTarget(`#${toSlug(pr.id || pr.name)}`) })),
+    { group: 'Products', label: 'NikharAI', hint: 'Free Mac app: clear English from Hinglish and Gujarati', icon: 'fas fa-wand-magic-sparkles', keywords: 'nikhar mac app product download', run: () => { window.location.href = '/nikharai/'; } },
     { group: 'Actions', label: 'Ask my AI assistant', icon: 'fas fa-wand-magic-sparkles', keywords: 'chat bot question', run: () => openChat() },
     ...(document.querySelector('[data-resume]') ? [{ group: 'Actions', label: 'Download resume', icon: 'fas fa-file-arrow-down', keywords: 'cv pdf', run: () => document.querySelector('[data-resume]').click() }] : []),
     ...(copyEmailBtn ? [{ group: 'Actions', label: 'Copy email address', icon: 'fas fa-copy', keywords: 'contact mail', run: () => copyEmail() }] : []),

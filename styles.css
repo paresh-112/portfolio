@@ -337,6 +337,23 @@ main,
     color: var(--text);
 }
 
+/* The NikharAI tab: a product page of its own, so it stands out a little from the section links. */
+.nav-product {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+}
+
+.nav-new {
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--indigo-soft);
+    color: var(--indigo);
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+}
+
 .nav-link.active::before {
     content: '';
     position: absolute;
