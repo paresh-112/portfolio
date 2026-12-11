@@ -23,6 +23,15 @@
 [functions.chat]
   node_bundler = "esbuild"
 
+# Safe defaults for every page. The microphone stays allowed for this site
+# only, for the chat's voice input.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
+
 # The admin panel should never appear in search results
 [[headers]]
   for = "/admin/*"
