@@ -3,23 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paresh Prajapati — AI/ML Engineer</title>
-    <meta name="description" content="Paresh Prajapati — AI/ML Engineer specializing in Generative AI, agentic systems, RAG pipelines, and production LLM platforms on AWS.">
+    <title>Paresh Prajapati · AI/ML Engineer building agents and RAG</title>
+    <meta name="description" content="Paresh Prajapati is an AI/ML engineer from India who ships Generative AI to production: AI agents, RAG pipelines and document intelligence with Python, FastAPI, LangChain, LangGraph and AWS.">
     <meta name="author" content="Paresh Prajapati">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="keywords" content="Paresh Prajapati, Paresh, AI engineer, ML engineer, Generative AI, LangGraph, RAG, LLM, FastAPI, AWS Bedrock">
     <link rel="canonical" href="https://pareshprajapati.netlify.app/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <meta property="og:site_name" content="Paresh Prajapati">
-    <meta property="og:title" content="Paresh Prajapati — AI/ML Engineer">
-    <meta property="og:description" content="Building production AI platforms: agentic assistants, RAG pipelines, and document intelligence systems.">
+    <meta property="og:title" content="Paresh Prajapati · AI/ML Engineer. I build AI that ships.">
+    <meta property="og:description" content="AI agents, RAG pipelines and document intelligence running in production. See the work, ask my AI assistant, or get in touch.">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://pareshprajapati.netlify.app/">
     <meta property="profile:first_name" content="Paresh">
     <meta property="profile:last_name" content="Prajapati">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Paresh Prajapati — AI/ML Engineer">
-    <meta name="twitter:description" content="Building production AI platforms: agentic assistants, RAG pipelines, and document intelligence systems.">
+    <meta property="og:image" content="https://pareshprajapati.netlify.app/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Paresh Prajapati, AI/ML Engineer: I build AI that ships. Agents, RAG and document intelligence in production.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://pareshprajapati.netlify.app/og-card.png">
+    <meta name="twitter:title" content="Paresh Prajapati · AI/ML Engineer. I build AI that ships.">
+    <meta name="twitter:description" content="AI agents, RAG pipelines and document intelligence running in production. See the work, ask my AI assistant, or get in touch.">
     <!-- Tells search engines who this site is about, so a search for the name can match it -->
     <script type="application/ld+json">
     {
@@ -66,7 +71,7 @@
     }
     </script>
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
     <!-- Apply the saved theme before first paint so the page never flashes the wrong one -->
     <script>
@@ -80,7 +85,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="widgets.css">
@@ -92,12 +97,6 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- 3D vector space drawn by space.js -->
-    <canvas id="space" class="space" aria-hidden="true"></canvas>
-
-    <!-- Scroll progress bar -->
-    <div class="scroll-progress" id="scrollProgress"></div>
 
     <!-- Navigation -->
     <header class="navbar">
@@ -128,17 +127,13 @@
     <noscript><p class="load-error">This portfolio needs JavaScript to show its content. You can still <a href="Paresh_Prajapati_Resume.pdf">download the resume</a>.</p></noscript>
 
     <main id="main">
-        <!-- Hero: your name over the 3D vector space -->
+        <!-- Hero: who he is and what he ships, beside a live agent run. render.js fills it from the content. -->
         <section id="home" class="hero">
             <div class="container hero-inner">
                 <!-- Static copy for search engines and link previews; render.js replaces it -->
                 <div class="hero-copy" id="heroCopy">
-                    <p class="hero-hello">Hi, I'm</p>
-                    <h1 class="hero-name">
-                        <span class="name-first word">Paresh</span>
-                        <span class="name-last word">Prajapati</span>
-                    </h1>
-                    <p class="hero-role"><span class="role-caret">&gt;</span> AI/ML Engineer</p>
+                    <h1 class="hero-name">Paresh <span class="name-last">Prajapati</span></h1>
+                    <p class="hero-tagline"><span class="hero-role">AI/ML Engineer.</span> I build AI that <em>ships.</em></p>
                     <p class="hero-lede">I'm <strong>Paresh Prajapati</strong>, an AI/ML engineer from India with 3+ years of experience building Generative AI products that run in production: AI agents, RAG pipelines and document intelligence, built with Python, FastAPI, LangChain, LangGraph and AWS.</p>
                     <div class="hero-actions">
                         <a href="#projects" class="btn btn-primary">See my work</a>
@@ -147,24 +142,10 @@
                         <a href="https://github.com/paresh-112" class="btn btn-ghost" rel="me">GitHub</a>
                     </div>
                 </div>
-            </div>
-            <a href="#statement" class="scroll-cue" aria-label="Scroll down">
-                <span>scroll</span><i class="fas fa-arrow-down"></i>
-            </a>
-        </section>
 
-        <!-- Statement: the headline, revealed word by word, beside a live agent run -->
-        <section id="statement" class="statement" aria-label="What I do">
-            <div class="container statement-inner">
-                <div class="statement-copy" id="statementCopy"></div>
-
-                <div class="agent-demo tilt" aria-label="Animated example of an AI agent answering a question">
-                    <span class="frame-corner tl" aria-hidden="true"></span>
-                    <span class="frame-corner tr" aria-hidden="true"></span>
-                    <span class="frame-corner bl" aria-hidden="true"></span>
-                    <span class="frame-corner br" aria-hidden="true"></span>
+                <aside class="agent-demo" aria-label="Animated example of an AI agent answering a question">
                     <div class="demo-head">
-                        <span class="demo-title"><i class="fas fa-diagram-project"></i> agent run</span>
+                        <span class="demo-title"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span> agent run</span>
                         <span class="demo-project" id="demoProject"></span>
                     </div>
                     <div class="demo-query">
@@ -176,25 +157,19 @@
                     <div class="demo-foot">
                         <span><i class="fas fa-circle-check"></i> deployed</span>
                         <button type="button" class="demo-terminal" id="heroTerminal" title="Open the interactive terminal">
-                            <i class="fas fa-terminal"></i> open terminal <kbd>~</kbd>
+                            <i class="fas fa-terminal"></i> terminal <kbd>~</kbd>
                         </button>
                     </div>
-                </div>
+                </aside>
             </div>
         </section>
 
-        <!-- Tech marquee -->
-        <section class="marquee-band" aria-label="Technologies I work with">
-            <div class="marquee" data-marquee>
-                <ul class="marquee-track"></ul>
-            </div>
-        </section>
-
-        <section id="about" class="section"></section>
-        <section id="skills" class="section section-tint"></section>
+        <section id="projects" class="section"></section>
+        <section id="product" class="section product-section" aria-label="NikharAI, a Mac app I built"></section>
         <section id="experience" class="section"></section>
-        <section id="projects" class="section section-tint"></section>
-        <section id="education" class="section"></section>
+        <section id="about" class="section section-tint"></section>
+        <section id="skills" class="section"></section>
+        <section id="education" class="section section-tint"></section>
         <section id="contact" class="section"></section>
     </main>
 
@@ -206,9 +181,6 @@
             <div class="footer-social" id="footerSocial"></div>
         </div>
     </footer>
-
-    <!-- Section rail on wide screens, built by script.js -->
-    <nav class="scroll-rail" id="scrollRail" aria-label="Sections"></nav>
 
     <!-- Back to top -->
     <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">

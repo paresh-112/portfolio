@@ -2,17 +2,17 @@
   "version": 1,
   "updatedAt": null,
   "meta": {
-    "title": "Paresh Prajapati — AI/ML Engineer",
-    "description": "Paresh Prajapati — AI/ML Engineer specializing in Generative AI, agentic systems, RAG pipelines, and production LLM platforms on AWS.",
+    "title": "Paresh Prajapati · AI/ML Engineer building agents and RAG",
+    "description": "Paresh Prajapati is an AI/ML engineer from India who ships Generative AI to production: AI agents, RAG pipelines and document intelligence with Python, FastAPI, LangChain, LangGraph and AWS.",
     "keywords": "Paresh Prajapati, Paresh, AI engineer, ML engineer, Generative AI, LangGraph, RAG, LLM, FastAPI, AWS Bedrock",
     "siteUrl": "https://pareshprajapati.netlify.app/",
-    "ogImage": ""
+    "ogImage": "/og-card.png"
   },
   "theme": {
     "primary": "#4f46e5",
     "secondary": "#0f766e",
     "defaultMode": "dark",
-    "headingFont": "Instrument Serif",
+    "headingFont": "Geist",
     "sectionNumbers": true,
     "animations": true,
     "cursorGlow": true
