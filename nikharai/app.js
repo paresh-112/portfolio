@@ -8,7 +8,9 @@ document.querySelectorAll("[data-demo]").forEach((demo) => {
       const selected = other === tab;
       other.setAttribute("aria-selected", String(selected));
       other.tabIndex = selected ? 0 : -1;
-      document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
+      const panel = document.getElementById(other.getAttribute("aria-controls"));
+      panel.hidden = !selected;
+      panel.tabIndex = 0; // a panel can be reached with Tab, as tab panels should
     });
     if (focus) tab.focus();
   };
@@ -39,6 +41,7 @@ document.querySelectorAll("[data-choices]").forEach((group) => {
   let timer;
   const show = (choice, animate) => {
     clearInterval(timer);
+    group.setAttribute("aria-busy", "false");
     choices.forEach((other) => { other.hidden = other !== choice; });
     bar.querySelectorAll("button").forEach((button, index) => button.setAttribute("aria-pressed", String(choices[index] === choice)));
     const out = choice.querySelector(".out");
@@ -54,10 +57,16 @@ document.querySelectorAll("[data-choices]").forEach((group) => {
     let shown = 0;
     out.textContent = "";
     out.classList.add("streaming");
+    // Read out once it is complete, not every few words.
+    group.setAttribute("aria-busy", "true");
     timer = setInterval(() => {
       shown += 2;
       out.textContent = parts.slice(0, shown).join("");
-      if (shown >= parts.length) { clearInterval(timer); out.classList.remove("streaming"); }
+      if (shown >= parts.length) {
+        clearInterval(timer);
+        out.classList.remove("streaming");
+        group.setAttribute("aria-busy", "false");
+      }
     }, 45);
   };
   choices.forEach((choice) => {

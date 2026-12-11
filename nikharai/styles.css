@@ -6,7 +6,7 @@
   --surface: #ffffff;
   --ink: #17152a;
   --muted: #5b566d;
-  --faint: #8a8599;
+  --faint: #6b667d;
   --line: #e6e0d4;
   --primary: #3f37c9;
   --primary-hover: #342db0;
@@ -37,7 +37,7 @@
     --surface: #1b182c;
     --ink: #efebf8;
     --muted: #a9a3bf;
-    --faint: #7d7794;
+    --faint: #9993b0;
     --line: #2c2843;
     --primary: #918af7;
     --primary-hover: #a7a1fa;
@@ -72,7 +72,7 @@ kbd {
   font: 650 0.78em/1.65 var(--font); text-align: center; color: var(--ink);
   background: var(--surface); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px;
 }
-:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
@@ -115,7 +115,8 @@ kbd {
 .nav { display: flex; gap: 4px; margin-left: auto; }
 .nav a { color: var(--muted); text-decoration: none; font-weight: 560; font-size: 0.94rem; padding: 0.4em 0.75em; border-radius: 999px; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); background: var(--bg-alt); }
-@media (max-width: 800px) { .nav { display: none; } .header-row .btn { margin-left: auto; } }
+/* On a phone only the Guide stays in the header (the other links are sections of the home page you scroll to). */
+@media (max-width: 800px) { .nav a:not([href="guide.html"]) { display: none; } }
 @media (max-width: 420px) { .maker { display: none; } }
 
 /* Shared section parts */
@@ -190,6 +191,7 @@ kbd {
 .works { padding: 26px 0; border-bottom: 1px solid var(--line); }
 .works-row { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; }
 .works p { margin: 0; color: var(--faint); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.works p.note { font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 0.86rem; }
 .works ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .works li { padding: 0.3em 0.85em; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-weight: 600; font-size: 0.88rem; background: var(--surface); }
 
@@ -310,6 +312,7 @@ kbd {
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 table { width: 100%; border-collapse: collapse; min-width: 520px; }
 th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody th { font-weight: inherit; }
 thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--faint); background: var(--bg-alt); }
 tbody tr:last-child > * { border-bottom: 0; }
 #accuracy td:nth-child(2) { font-weight: 750; font-variant-numeric: tabular-nums; }
