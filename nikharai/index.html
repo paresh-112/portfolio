@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NikharAI · Hinglish in, clear English out</title>
+  <meta name="description" content="NikharAI turns rough Hinglish and Gujarati into clear prompts for your AI coding agent, checks your English, drafts replies to chats and emails in any tone, and explains any word, paragraph or screenshot in your language. Free, and it runs entirely on your Mac.">
+  <meta property="og:title" content="NikharAI · Hinglish in, clear English out">
+  <meta property="og:description" content="Clear prompts for your AI coding agent from Hindi, Gujarati or English. Replies to chats and emails in six tones. Ask about any screenshot. Meanings in your language. Free and fully on your Mac.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://pareshprajapati.netlify.app/nikharai/assets/suggestions-fixed.png">
+  <meta property="og:url" content="https://pareshprajapati.netlify.app/nikharai/">
+  <link rel="canonical" href="https://pareshprajapati.netlify.app/nikharai/">
+  <meta name="author" content="Paresh Prajapati">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NikharAI",
+    "operatingSystem": "macOS 14 or later (Apple silicon)",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Turns Hinglish and Gujarati into clear English prompts for AI coding agents, checks English grammar and explains text in 17 languages, with a free model that runs on your Mac.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "softwareVersion": "0.11.0",
+    "url": "https://pareshprajapati.netlify.app/nikharai/",
+    "author": { "@type": "Person", "name": "Paresh Prajapati", "url": "https://pareshprajapati.netlify.app/" },
+    "downloadUrl": "https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="NikharAI home">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>NikharAI</span>
+      </a>
+      <a class="maker" href="https://pareshprajapati.netlify.app/" title="Paresh Prajapati's portfolio">by Paresh Prajapati</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#demo">Try it</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="guide.html">Guide</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-small" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="pill"><span class="dot" aria-hidden="true"></span> Free · Runs on your Mac · No account</p>
+          <h1>Type it your way.<br><span class="glow">Send it in clear English.</span></h1>
+          <p class="lede">NikharAI turns rough Hinglish and Gujarati into clear prompts for your AI coding agent, checks your English the moment you select it, drafts replies to your chats and emails in any tone, and explains any word, paragraph or screenshot in your own language.</p>
+          <div class="cta-row">
+            <a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download for Mac</a>
+            <a class="btn btn-ghost" href="#demo">See it work</a>
+          </div>
+          <p class="cta-note">Version 0.11.0 · 13 MB · free</p>
+          <p class="platform-note" data-platform-note hidden></p>
+          <ul class="facts" aria-label="At a glance">
+            <li>Works in any app</li>
+            <li>हिंदी · ગુજરાતી · English</li>
+            <li>macOS 14+ · Apple silicon</li>
+          </ul>
+        </div>
+
+        <div class="scene" role="img" aria-label="A chat message with a sentence selected, and NikharAI's card beside it showing the corrected sentence, a shorter version and a clearer version.">
+          <div class="window" aria-hidden="true">
+            <div class="window-bar"><i></i><i></i><i></i><span>#frontend · Slack</span></div>
+            <div class="window-body">
+              <div class="msg">
+                <span class="avatar">P</span>
+                <div>
+                  <p class="msg-name">You <time>10:42</time></p>
+                  <p class="msg-text"><mark>please check why the export button dont work on reports page</mark></p>
+                </div>
+              </div>
+              <div class="composer">Message #frontend</div>
+            </div>
+          </div>
+          <img class="float-card" src="assets/suggestions-ask-start.png" width="460" height="247" alt="">
+          <p class="scene-key" aria-hidden="true">Click a feature, or ask anything</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="numbers" aria-label="NikharAI in numbers">
+      <div class="wrap numbers-grid">
+        <div><strong>0 bytes</strong><span>of your text leave your Mac</span></div>
+        <div><strong>3 in · 17 out</strong><span>write in Hindi, Gujarati or English; read meanings in 17 languages</span></div>
+        <div><strong>~2 s</strong><span>for three suggestions on an M4 Mac</span></div>
+        <div><strong>₹0</strong><span>no plan, no trial, no API key, ever</span></div>
+      </div>
+    </section>
+
+    <!-- Works in -->
+    <section class="works" aria-label="Works where you write">
+      <div class="wrap works-row">
+        <p>Works where you write</p>
+        <ul>
+          <li>VS Code</li><li>Cursor</li><li>Slack</li><li>Microsoft Teams</li><li>Gmail</li>
+          <li>Chrome</li><li>Safari</li><li>Notes</li><li>Mail</li><li>Terminal</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Interactive demo -->
+    <section class="section" id="demo">
+      <div class="wrap">
+        <p class="kicker">Try it</p>
+        <h2>Six ways to help, one click each</h2>
+        <p class="section-lede">Everything below is real output from NikharAI's free, on-device model. Pick what you want it to do, and try the tone buttons on Reply.</p>
+
+        <div class="demo" data-demo>
+          <div class="tabs" role="tablist" aria-label="What NikharAI does">
+            <button role="tab" id="tab-prompt" aria-controls="panel-prompt" aria-selected="true">Coding prompt</button>
+            <button role="tab" id="tab-rephrase" aria-controls="panel-rephrase" aria-selected="false" tabindex="-1">Rephrase</button>
+            <button role="tab" id="tab-grammar" aria-controls="panel-grammar" aria-selected="false" tabindex="-1">Grammar check</button>
+            <button role="tab" id="tab-meaning" aria-controls="panel-meaning" aria-selected="false" tabindex="-1">Meaning</button>
+            <button role="tab" id="tab-reply" aria-controls="panel-reply" aria-selected="false" tabindex="-1">Reply <span class="new">New</span></button>
+            <button role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1">Screenshot <span class="new">New</span></button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-prompt" aria-labelledby="tab-prompt">
+            <div class="io">
+              <div class="io-in">
+                <p class="io-label">You select, in any app</p>
+                <p class="selected"><mark>bhai login page pe galat password dalne pe koi error message nahi dikhta, user confuse ho jata hai. LoginForm.tsx me error dikhana hai, baaki design same rakhna</mark></p>
+                <p class="io-hint">then press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>P</kbd></p>
+              </div>
+              <div class="io-out">
+                <p class="io-label">NikharAI writes</p>
+<pre class="out">On the <code>LoginForm.tsx</code> page, please display an error message when an incorrect password is entered so the user is not confused. Keep the rest of the design the same.</pre>
+                <p class="io-hint"><kbd>↩</kbd> replaces your text · nothing you didn't ask for is added</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-rephrase" aria-labelledby="tab-rephrase">
+            <div class="io">
+              <div class="io-in">
+                <p class="io-label">You select</p>
+                <p class="selected"><mark>bhai login page pe galat password dalne pe koi error message nahi dikhta, user confuse ho jata hai. LoginForm.tsx me error dikhana hai, baaki design same rakhna</mark></p>
+                <p class="io-hint">the card appears beside it on its own</p>
+              </div>
+              <div class="io-out">
+                <p class="io-label">Three ways to say it</p>
+                <ol class="versions">
+                  <li><span class="tag">Closest</span>On the login page, no error message is displayed when an incorrect password is entered, which confuses the user; show an error in <code>LoginForm.tsx</code> while keeping the rest of the design the same.</li>
+                  <li><span class="tag">Shorter</span>Display an error in <code>LoginForm.tsx</code> for incorrect passwords on the login page to avoid user confusion, keeping the design consistent.</li>
+                  <li><span class="tag">Clearest</span>Add an error message in <code>LoginForm.tsx</code> for incorrect passwords on the login page to improve user experience, maintaining the existing design.</li>
+                </ol>
+                <p class="io-hint"><kbd>Tab</kbd> opens them · <kbd>Tab</kbd> again applies the recommended one · or click any</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-grammar" aria-labelledby="tab-grammar">
+            <div class="io">
+              <div class="io-in">
+                <p class="io-label">You select</p>
+                <p class="selected"><mark>please check why the save button dont work on the profile page</mark></p>
+                <p class="io-label io-gap">or</p>
+                <p class="selected"><mark>Please add a unit test for the password reset form.</mark></p>
+              </div>
+              <div class="io-out">
+                <p class="io-label">NikharAI checks it</p>
+                <p class="fixed"><ins>Please</ins> check why the save button <ins>doesn't</ins> work on the profile page<ins>.</ins></p>
+                <p class="fixes">Fixed: capital letter · grammar · full stop</p>
+                <p class="correct"><span aria-hidden="true">✓</span> Your text is correct</p>
+                <p class="io-hint">capitals, spelling, grammar, full stops and commas; code and file names are never touched</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-meaning" aria-labelledby="tab-meaning">
+            <div class="io">
+              <div class="io-in">
+                <p class="io-label">You select a paragraph</p>
+                <p class="selected"><mark>Sessions expire after 30 minutes of inactivity. Unsaved changes are kept in local storage, so users can restore their draft after signing in again.</mark></p>
+                <p class="io-hint">and open the card's Meaning tab</p>
+              </div>
+              <div class="io-out">
+                <p class="io-label">Simple English</p>
+                <p>Sessions end after 30 minutes of no activity. Changes that are not saved are kept in local storage, so users can get their draft back after logging in again.</p>
+                <p class="io-label">हिंदी</p>
+                <p lang="hi">30 मिनट की निष्क्रियता के बाद सेशन समाप्त हो जाते हैं। अनसेव किए गए बदलाव लोकल स्टोरेज में रखे जाते हैं, इसलिए उपयोगकर्ता दोबारा साइन इन करने के बाद अपना ड्राफ्ट वापस पा सकते हैं।</p>
+                <p class="io-hint">pick from 17 languages right on the card · a single word gets its meaning and an example</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-reply" aria-labelledby="tab-reply">
+            <div class="io">
+              <div class="io-in">
+                <p class="io-label">You select a message in Teams</p>
+                <div class="chat-msg">
+                  <span class="avatar">N</span>
+                  <div>
+                    <p class="msg-name">Neha <time>10:02 AM</time></p>
+                    <p class="selected"><mark>Can you send me the API docs for the payments module by Friday? The partner team needs them.</mark></p>
+                  </div>
+                </div>
+                <p class="io-label io-gap">click Reply and type, your way</p>
+                <p class="typed" lang="gu-Latn">haa friday sudhi moklavi daish, pan webhook vala section monday e thase</p>
+                <p class="io-hint">“yes, I'll send it by Friday, but the webhook section will be ready on Monday”</p>
+              </div>
+              <div class="io-out">
+                <p class="io-label">NikharAI drafts your reply, in English</p>
+                <div class="choices" data-choices="Tone">
+                  <figure class="choice"><figcaption>Polite</figcaption><p class="out">Yes, I will send the API docs by Friday, but the webhook section will be ready on Monday.</p></figure>
+                  <figure class="choice"><figcaption>Formal</figcaption><p class="out">Yes, I will send the API documentation by Friday. Please note that the section regarding the webhook will be available on Monday.</p></figure>
+                  <figure class="choice"><figcaption>Friendly</figcaption><p class="out">Sure thing! I'll get those API docs over to you by Friday. Just a heads up, the webhook section will be ready on Monday though. 😊</p></figure>
+                  <figure class="choice"><figcaption>Short</figcaption><p class="out">I'll send the API docs by Friday. The webhook section will be ready on Monday.</p></figure>
+                  <figure class="choice"><figcaption>Funky</figcaption><p class="out">Bet! API docs are coming by Friday, but that webhook section? That's a Monday thing, fam. 😉🚀</p></figure>
+                  <figure class="choice"><figcaption>Angry</figcaption><p class="out">Yes, I'll send the API docs by Friday, but the webhook section will be ready on Monday. Don't expect anything sooner.</p></figure>
+                </div>
+                <p class="io-hint">The first draft is polite; a tone button rewrites it · <strong>Insert</strong> puts it in the message box, and you press send</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-image" aria-labelledby="tab-image">
+            <div class="io">
+              <div class="io-in">
+                <p class="io-label">You copy a screenshot with <kbd>⌃</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>4</kbd></p>
+                <img class="shot-in" src="assets/demo-build-error.png" width="900" height="330" loading="lazy"
+                     alt="A terminal: swift build fails with error: cannot find 'fetchUser' in scope, in ProfileView.swift at line 42, column 20, and a warning at line 57.">
+                <p class="io-label io-gap">click the NikharAI button and ask</p>
+                <p class="typed" lang="gu-Latn">aa error shu che? kai file ane line ma che?</p>
+                <p class="io-hint">“what is this error? which file and line is it in?”</p>
+              </div>
+              <div class="io-out">
+                <p class="io-label">NikharAI reads the picture and answers</p>
+                <div class="choices">
+                  <figure class="choice"><figcaption>In Gujarati, your meaning language</figcaption><div class="out" lang="gu"><p>તમને જે ભૂલ આવી છે તે નીચે મુજબ છે:</p><ol><li><code>error: cannot find 'fetchUser' in scope</code> એ ભૂલ છે, જે <code>ProfileView.swift</code> ફાઇલની લાઇન 42, કોલમ 20 પર આવી છે. આનો અર્થ એ છે કે કોડમાં <code>fetchUser</code> નામનું ફંક્શન અથવા પ્રોપ (property) સ્કોપમાં મળી રહ્યું નથી.</li><li><code>warning: variable 'count' was never mutated</code> એ ચેતવણી છે, જે <code>ProfileView.swift</code> ફાઇલની લાઇન 57, કોલમ 13 પર છે. આનો અર્થ એ છે કે <code>count</code> નામનું વેરીએબલ ક્યારેય બદલવામાં આવ્યું નથી.</li><li><code>error: fatalError</code> એ અંતિમ ભૂલ છે જે બિલ્ડ પ્રક્રિયાને રોકે છે.</li></ol><p>આ ભૂલને ઠીક કરવા માટે, તમારે <code>ProfileView.swift</code> ફાઇલની લાઇન 42 પર <code>fetchUser</code> નો યોગ્ય ઉપયોગ અથવા તેને યોગ્ય રીતે ઇમ્પોર્ટ (import) કરવાની જરૂર છે, અને લાઇન 57 પર <code>count</code> વેરીએબલને યોગ્ય રીતે અપડેટ કરવાની જરૂર છે.</p></div></figure>
+                </div>
+                <p class="io-hint">up to three parts of the screen per question · the image never leaves your Mac</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section alt" id="how">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2>Three steps, no new habits</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-n">1</span>
+            <h3>Select your text</h3>
+            <p>In VS Code, Cursor, Slack, Teams, Gmail, Notes or a terminal. Write the way you think: Hindi, Gujarati, English or a mix.</p>
+          </li>
+          <li>
+            <span class="step-n">2</span>
+            <h3>NikharAI suggests</h3>
+            <p>A small card appears beside the selection without taking your focus: Rephrase, Meaning, Reply and Coding prompt are one click away, and a box takes any other request.</p>
+          </li>
+          <li>
+            <span class="step-n">3</span>
+            <h3>Keep the one you like</h3>
+            <p><strong>Replace</strong> puts new text in place of yours; <kbd>Tab</kbd> twice applies the recommended rephrasing. <kbd>esc</kbd> or simply typing closes it. Your clipboard is left as it was.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <p class="kicker">Features</p>
+        <h2>Built for developers who think in two languages</h2>
+
+        <article class="feature flip">
+          <div class="feature-copy">
+            <p class="tagline">Ask NikharAI</p>
+            <h3>Ask anything about the text you selected</h3>
+            <p>The card opens like a chat: NikharAI's features are one click away, and a box takes any other request in your own words, such as <em>make it formal</em>, <em>reply politely that we're ready</em>, <em>what does this error mean?</em> or <em>now in Gujarati</em>. Answers are short and in your language, and follow-ups build on the last one. In a text box, <strong>Replace</strong> puts new text in place of yours; explanations are simply copied.</p>
+            <p>Instructions hidden in the text you select are treated as plain text, harmful requests are refused, and nothing leaves your Mac.</p>
+            <a class="more" href="guide.html#ask">Using Ask NikharAI →</a>
+          </div>
+          <div class="shot"><img src="assets/suggestions-ask.png" width="460" height="291" loading="lazy"
+               alt="Ask NikharAI: a Hinglish note made formal, then put in Gujarati, each with Replace and Copy."></div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-copy">
+            <p class="tagline">Grammar check</p>
+            <h3>It tells you when you are already right</h3>
+            <p>Capital letters, spelling, grammar, full stops, commas and question marks are checked every time you select a sentence. If nothing needs fixing, the card says <em>Your text is correct</em> instead of rewording you for the sake of it. When something is wrong, each fix is underlined and named.</p>
+            <a class="more" href="guide.html#suggestions">How suggestions work →</a>
+          </div>
+          <div class="shot"><img src="assets/suggestions-correct.png" width="460" height="304" loading="lazy"
+               alt="The suggestion card saying Your text is correct, with two other ways to say it."></div>
+        </article>
+
+        <article class="feature flip">
+          <div class="feature-copy">
+            <p class="tagline">Coding agent prompt · <kbd>⌃</kbd><kbd>⌥</kbd><kbd>P</kbd></p>
+            <h3>From a rough Hinglish note to a message your agent follows</h3>
+            <p>Typed in a hurry, in Hinglish, short forms or anger? It comes back in clear, polite English, about as long as you wrote it, with the swearing left out and your point kept. File names, functions and errors are copied exactly, and NikharAI never invents a requirement. Paste it into Claude Code, Cursor, Codex or Copilot.</p>
+            <a class="more" href="guide.html#coding-prompt">Using the coding prompt →</a>
+          </div>
+          <div class="shot"><img src="assets/panel-agent.png" width="600" height="470" loading="lazy"
+               alt="NikharAI's panel with a clear coding message written from a Hinglish message."></div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-copy">
+            <p class="tagline">Meaning &amp; translation</p>
+            <h3>Understand any word or paragraph in your language</h3>
+            <p>Select a word you don't know: you get its simple meaning, the same in Hindi, Gujarati or 15 other languages, and an example. Select a paragraph and open the Meaning tab: it is said again in simple English and in your language. Change the language right on the card.</p>
+            <a class="more" href="guide.html#meaning">Meanings and languages →</a>
+          </div>
+          <div class="shot"><img src="assets/meaning-languages.png" width="360" height="461" loading="lazy"
+               alt="The meaning card for a word, with the list of languages open."></div>
+        </article>
+
+        <article class="feature flip">
+          <div class="feature-copy">
+            <p class="tagline">Reply</p>
+            <h3>Answer a chat or an email in your own words</h3>
+            <p>Select a conversation in Teams, Google Chat, Slack, WhatsApp, Gmail or Outlook, click <strong>Reply</strong> and type what you want to say: in Gujarati, Hindi, Hinglish or English, as roughly as you like. NikharAI reads the chat above your selection and writes the reply in English, whatever language the chat is in, keeping every point you gave and adding none. Leave the box empty and it drafts what the conversation needs, without answering yes or no or promising a date for you.</p>
+            <p>It knows which messages are yours and who you are answering, so the reply is always in your voice. Pick a tone (Polite, Formal, Friendly, Short, Funky or Angry), name one as you type (<em>gusse wala reply de</em>), or ask for a change. Angry stays firm, never insulting. <strong>Insert</strong> puts the reply in the app's message box; you read it and press send.</p>
+            <a class="more" href="guide.html#reply">Drafting replies →</a>
+          </div>
+          <div class="shot"><img src="assets/suggestions-reply.png" width="460" height="339" loading="lazy"
+               alt="Reply: a chat asking for API docs, a request typed in Gujarati, and two English drafts with Insert and Copy."></div>
+        </article>
+        <article class="feature">
+          <div class="feature-copy">
+            <p class="tagline">Ask about images · <kbd>⌃</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>4</kbd></p>
+            <h3>Point at an error, a chart or a chat, and ask</h3>
+            <p>Copy a screenshot with <kbd>⌃</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>4</kbd>, or copy any image, and click the NikharAI button that appears. Ask in your own words: <em>aa error shu che?</em>, <em>which line fails?</em>, <em>reply to this</em>. The square box on the card takes up to three parts of the screen for one question.</p>
+            <p>A free image reader (557 MB) runs on your Mac like the rest. Until you click, NikharAI only notices that an image was copied, never what it shows, and it needs no screen recording permission.</p>
+            <a class="more" href="guide.html#images">Asking about images →</a>
+          </div>
+          <div class="shot"><img src="assets/suggestions-ask-image.png" width="460" height="405" loading="lazy"
+               alt="Ask NikharAI with a screenshot of a build error, a question in Gujarati and the answer in Gujarati."></div>
+        </article>
+
+        <div class="cards">
+          <div class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="m20.2 18.2 1.8 1.8"/></svg>
+            <h3>Launcher</h3>
+            <p>Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd>, type or paste anything, and pick a feature, like Spotlight.</p>
+          </div>
+          <div class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>
+            <h3>Works without admin rights</h3>
+            <p>On a locked-down work Mac, copy your text, press the shortcut, and the result is copied back.</p>
+          </div>
+          <div class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+            <h3>Your terms stay yours</h3>
+            <p>A glossary keeps product names, table names and team jargon exactly as you spell them.</p>
+          </div>
+          <div class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 2 12l3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+            <h3>Cards that stay out of the way</h3>
+            <p>They never take focus from your app, you can drag them anywhere, and once you're using one it stays while you look something up elsewhere.</p>
+          </div>
+          <div class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+            <h3>Already using Ollama?</h3>
+            <p>NikharAI can run a model you already pulled, so there is nothing more to download.</p>
+          </div>
+          <div class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>Your meaning comes first</h3>
+            <p>Limits you set, like "don't change the design", are kept, and every rewrite is checked before you see it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section dark" id="privacy">
+      <div class="wrap privacy-grid">
+        <div>
+          <p class="kicker">Private by design</p>
+          <h2>Your words never leave your Mac</h2>
+          <p class="section-lede">NikharAI runs a free, open-weight language model (Gemma 4 E2B, 4-bit, 2.8 GB) with llama.cpp, on your own computer. Turn off Wi-Fi and it works the same.</p>
+        </div>
+        <ul class="checks">
+          <li>No account, no API key, no subscription</li>
+          <li>No analytics and no cloud calls with your text</li>
+          <li>Password fields are never read</li>
+          <li>Recent rewrites are kept in memory only, never on disk</li>
+          <li>Usage statistics stay on your Mac: counts only, never your text</li>
+          <li>Its diagnostics log never contains your text</li>
+          <li>The model answers only NikharAI: a new key each launch, so no web page or other app can use it</li>
+          <li>Free: no paid plan, no trial, no ads</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="section" id="compare">
+      <div class="wrap">
+        <p class="kicker">Why local</p>
+        <h2>NikharAI and cloud writing tools</h2>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col"><span class="visually-hidden">Topic</span></th><th scope="col" class="us">NikharAI</th><th scope="col">A typical cloud writing tool</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Price</th><td class="us">Free</td><td>Often a monthly plan</td></tr>
+              <tr><th scope="row">Where your text goes</th><td class="us">Stays on your Mac</td><td>Sent to the company's servers</td></tr>
+              <tr><th scope="row">Account</th><td class="us">None</td><td>Usually required</td></tr>
+              <tr><th scope="row">Without internet</th><td class="us">Works the same</td><td>Stops working</td></tr>
+              <tr><th scope="row">Hinglish and Gujarati input</th><td class="us">Built for it</td><td>Varies</td></tr>
+              <tr><th scope="row">Prompts for coding agents</th><td class="us">Built in</td><td>Rarely the focus</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accuracy -->
+    <section class="section alt" id="accuracy">
+      <div class="wrap">
+        <p class="kicker">Accuracy</p>
+        <h2>We measure it, and we show you the numbers</h2>
+        <p class="section-lede">Every change to NikharAI's instructions is tested against realistic messages in Hinglish, Hindi, Gujarati and messy English. A sample passes only if it keeps every file and function name, invents nothing and keeps the meaning.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">What it does</th><th scope="col">Passed every check</th><th scope="col">Typical time</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Coding agent prompt: full requests</td><td>24 / 25</td><td>0.8 s</td></tr>
+              <tr><td>Coding agent prompt: short and angry ones</td><td>34 / 36</td><td>0.3 s</td></tr>
+              <tr><td>Rephrase (all three versions)</td><td>24 / 25</td><td>2.2 s</td></tr>
+              <tr><td>Grammar check: correct text called correct</td><td>12 / 12</td><td rowspan="2">1.0 s</td></tr>
+              <tr><td>Grammar check: mistakes found</td><td>12 / 12</td></tr>
+              <tr><td>Reply to chats and emails (request in Gujarati, Hindi, Hinglish, English or none; tones)</td><td>40 / 41</td><td>0.8 s</td></tr>
+              <tr><td>Ask NikharAI about selected text</td><td>98 / 108</td><td>0.8 s</td></tr>
+              <tr><td>Ask about a screenshot</td><td>15 / 19</td><td>3.0 s</td></tr>
+              <tr><td>Meaning in English / Hindi / Gujarati</td><td>12 / 12 each</td><td>0.8 / 1.2 / 1.7 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Measured with Gemma 4 E2B on a Mac with an M4 chip. Times are medians. The test samples and results are part of the project.</p>
+      </div>
+    </section>
+
+    <!-- Get started -->
+    <section class="section" id="start">
+      <div class="wrap get-grid">
+        <div>
+          <p class="kicker">Get started</p>
+          <h2>Set up in a few minutes</h2>
+          <ol class="steps compact">
+            <li><span class="step-n">1</span><div><h3>Download and open NikharAI</h3><p>Drag it to Applications. The first time, allow it once in System Settings › Privacy &amp; Security › Open Anyway. It lives in your menu bar.</p></div></li>
+            <li><span class="step-n">2</span><div><h3>Allow Accessibility</h3><p>So it can read and replace the text you select. No admin rights? It works through the clipboard instead.</p></div></li>
+            <li><span class="step-n">3</span><div><h3>Get the model once</h3><p>A free 2.8 GB download, or the one you already have in Ollama. After that, no internet needed.</p></div></li>
+          </ol>
+        </div>
+        <div class="download-box">
+          <img src="assets/favicon.svg" alt="" width="56" height="56">
+          <h3>NikharAI for Mac</h3>
+          <p>Version 0.11.0 · 13 MB · free<br>macOS 14 or later · Apple silicon · 8 GB of memory</p>
+          <a class="btn btn-large" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download for Mac</a>
+          <p class="platform-note" data-platform-note hidden></p>
+          <p class="note">Not notarized by Apple, so you allow it once. <a href="guide.html#install">Step-by-step install</a> · <a href="https://github.com/paresh-112/nikharai-releases/releases">All versions and checksums</a> · Windows and Ubuntu are planned.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section alt" id="faq">
+      <div class="wrap narrow">
+        <p class="kicker">FAQ</p>
+        <h2>Questions</h2>
+        <details>
+          <summary>Is NikharAI really free?</summary>
+          <p>Yes. There is no paid plan, no trial and no account. The model it runs is free and open-weight.</p>
+        </details>
+        <details>
+          <summary>Why does macOS ask me to allow it the first time?</summary>
+          <p>Apple only skips that question for apps notarized through its paid developer program. NikharAI is free and isn't notarized, so the first time you open it, go to System Settings › Privacy &amp; Security and click <em>Open Anyway</em>. You only do this once per version.</p>
+        </details>
+        <details>
+          <summary>Does my text go to the internet?</summary>
+          <p>No. The model runs on your Mac and only listens on your own computer (127.0.0.1). The internet is used once, to download the model, and never with your text.</p>
+        </details>
+        <details>
+          <summary>Can it read screenshots?</summary>
+          <p>Yes. Turn it on once in NikharAI's menu (Ask About Copied Images): it downloads a free image reader of 557 MB. Then copy a screenshot with ⌃⇧⌘4 and click the NikharAI button, or use the square box on the Ask card. The picture is read on your Mac, like your text.</p>
+        </details>
+        <details>
+          <summary>Which languages can I write in?</summary>
+          <p>English, Hindi and Gujarati, in their own scripts or in Latin letters, and any mix of them. Rewrites come out in English, the language coding agents work best in. Meanings can be shown in 17 languages, including Marathi, Bengali, Tamil, Telugu and Urdu.</p>
+        </details>
+        <details>
+          <summary>Which apps does it work in?</summary>
+          <p>Any app where you can select text: code editors like VS Code and Cursor, Slack, Teams, browsers, Mail, Notes and terminals. Where an app can't replace a selection, NikharAI copies the result for you to paste.</p>
+        </details>
+        <details>
+          <summary>Will it change what I meant?</summary>
+          <p>It is built not to. Every rewrite keeps your file names, code and limits, never adds a requirement you didn't ask for, and is checked before you see it. For English that is already correct, it says so and changes nothing.</p>
+        </details>
+        <details>
+          <summary>Which Macs does it run on?</summary>
+          <p>Macs with Apple silicon (M1 or later) on macOS 14 or later, with 8 GB of memory or more. Larger optional models need 16 GB.</p>
+        </details>
+        <p class="faq-more">More in the <a href="guide.html">full guide</a>, including <a href="guide.html#troubleshooting">troubleshooting</a>.</p>
+      </div>
+    </section>
+
+    <!-- Closing call to action -->
+    <section class="closing">
+      <div class="wrap">
+        <h2>Think in your language.<br>Ship in clear English.</h2>
+        <a class="btn btn-large" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download NikharAI, free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="24" height="24"><span>NikharAI</span></a>
+        <p><span lang="hi">निखार</span> means polish: your words, made clear. Free and private, on your Mac.</p>
+        <p class="made-by">Designed and built by <a href="https://pareshprajapati.netlify.app/">Paresh Prajapati</a>.</p>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <a href="index.html#demo">Try it</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#accuracy">Accuracy</a>
+        <a href="index.html#privacy">Privacy</a>
+      </nav>
+      <nav aria-label="Guide">
+        <h2>Guide</h2>
+        <a href="guide.html#install">Install</a>
+        <a href="guide.html#using">Using NikharAI</a>
+        <a href="guide.html#shortcuts">Shortcuts</a>
+        <a href="guide.html#troubleshooting">Troubleshooting</a>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <a href="index.html#faq">FAQ</a>
+        <a href="guide.html#models">Models</a>
+        <a href="guide.html#privacy">Privacy and files</a>
+      </nav>
+    </div>
+    <div class="wrap"><p class="legal">© 2026 <a href="https://pareshprajapati.netlify.app/">Paresh Prajapati</a> · NikharAI is free to download and use.</p></div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
