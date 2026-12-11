@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NikharAI · Hinglish in, clear English out</title>
+  <title>NikharAI · Hinglish to clear English prompts, free for Mac</title>
   <meta name="description" content="NikharAI turns rough Hinglish and Gujarati into clear prompts for your AI coding agent, checks your English, drafts replies to chats and emails in any tone, and explains any word, paragraph or screenshot in your language. Free, and it runs entirely on your Mac.">
-  <meta property="og:title" content="NikharAI · Hinglish in, clear English out">
+  <meta property="og:title" content="NikharAI · Type it your way. Send it in clear English.">
   <meta property="og:description" content="Clear prompts for your AI coding agent from Hindi, Gujarati or English. Replies to chats and emails in six tones. Ask about any screenshot. Meanings in your language. Free and fully on your Mac.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://pareshprajapati.netlify.app/nikharai/assets/suggestions-fixed.png">
+
   <meta property="og:url" content="https://pareshprajapati.netlify.app/nikharai/">
   <link rel="canonical" href="https://pareshprajapati.netlify.app/nikharai/">
   <meta name="author" content="Paresh Prajapati">
+  <meta property="og:site_name" content="NikharAI">
+  <meta property="og:image" content="https://pareshprajapati.netlify.app/nikharai/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NikharAI: type it your way, send it in clear English. Its card shows a corrected sentence, a shorter one and a clearer one.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -26,6 +31,10 @@
     "description": "Turns Hinglish and Gujarati into clear English prompts for AI coding agents, checks English grammar and explains text in 17 languages, with a free model that runs on your Mac.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "softwareVersion": "0.11.0",
+    "image": "https://pareshprajapati.netlify.app/nikharai/assets/og-card.png",
+    "screenshot": "https://pareshprajapati.netlify.app/nikharai/assets/suggestions-fixed.png",
+    "inLanguage": ["en", "hi", "gu"],
+    "isAccessibleForFree": true,
     "url": "https://pareshprajapati.netlify.app/nikharai/",
     "author": { "@type": "Person", "name": "Paresh Prajapati", "url": "https://pareshprajapati.netlify.app/" },
     "downloadUrl": "https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg"
@@ -60,21 +69,21 @@
         <div class="hero-copy">
           <p class="pill"><span class="dot" aria-hidden="true"></span> Free · Runs on your Mac · No account</p>
           <h1>Type it your way.<br><span class="glow">Send it in clear English.</span></h1>
-          <p class="lede">NikharAI turns rough Hinglish and Gujarati into clear prompts for your AI coding agent, checks your English the moment you select it, drafts replies to your chats and emails in any tone, and explains any word, paragraph or screenshot in your own language.</p>
+          <p class="lede">NikharAI turns rough Hinglish and Gujarati into clear prompts for your AI coding agent, checks your English with one click or <kbd>Tab</kbd>, drafts replies to your chats and emails in any tone, and explains any word, paragraph or screenshot in your own language.</p>
           <div class="cta-row">
             <a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download for Mac</a>
             <a class="btn btn-ghost" href="#demo">See it work</a>
           </div>
-          <p class="cta-note">Version 0.11.0 · 13 MB · free</p>
+          <p class="cta-note">Version 0.11.0 · 14 MB · free</p>
           <p class="platform-note" data-platform-note hidden></p>
           <ul class="facts" aria-label="At a glance">
             <li>Works in any app</li>
-            <li>हिंदी · ગુજરાતી · English</li>
+            <li><span lang="hi">हिंदी</span> · <span lang="gu">ગુજરાતી</span> · English</li>
             <li>macOS 14+ · Apple silicon</li>
           </ul>
         </div>
 
-        <div class="scene" role="img" aria-label="A chat message with a sentence selected, and NikharAI's card beside it showing the corrected sentence, a shorter version and a clearer version.">
+        <div class="scene" role="img" aria-label="A chat message with a sentence selected, and NikharAI's card beside it with a box to ask about the text and buttons for its features.">
           <div class="window" aria-hidden="true">
             <div class="window-bar"><i></i><i></i><i></i><span>#frontend · Slack</span></div>
             <div class="window-body">
@@ -107,11 +116,11 @@
     <!-- Works in -->
     <section class="works" aria-label="Works where you write">
       <div class="wrap works-row">
-        <p>Works where you write</p>
+        <p>Tested in</p>
         <ul>
-          <li>VS Code</li><li>Cursor</li><li>Slack</li><li>Microsoft Teams</li><li>Gmail</li>
-          <li>Chrome</li><li>Safari</li><li>Notes</li><li>Mail</li><li>Terminal</li>
+          <li>Chrome</li><li>Safari</li><li>Brave</li><li>TextEdit</li><li>Microsoft Teams</li><li>Terminal</li>
         </ul>
+        <p class="note">Other apps work where they show your selection to macOS, or through the clipboard.</p>
       </div>
     </section>
 
@@ -272,7 +281,7 @@
           <li>
             <span class="step-n">3</span>
             <h3>Keep the one you like</h3>
-            <p><strong>Replace</strong> puts new text in place of yours; <kbd>Tab</kbd> twice applies the recommended rephrasing. <kbd>esc</kbd> or simply typing closes it. Your clipboard is left as it was.</p>
+            <p><strong>Replace</strong> puts new text in place of yours; <kbd>Tab</kbd> twice applies the recommended rephrasing. <kbd>esc</kbd> or simply typing closes it. Where an app hides its selection, NikharAI borrows the clipboard for a moment and then puts yours back.</p>
           </li>
         </ol>
       </div>
@@ -300,7 +309,7 @@
           <div class="feature-copy">
             <p class="tagline">Grammar check</p>
             <h3>It tells you when you are already right</h3>
-            <p>Capital letters, spelling, grammar, full stops, commas and question marks are checked every time you select a sentence. If nothing needs fixing, the card says <em>Your text is correct</em> instead of rewording you for the sake of it. When something is wrong, each fix is underlined and named.</p>
+            <p>Capital letters, spelling, grammar, full stops, commas and question marks are checked when you open Rephrase (one click or <kbd>Tab</kbd>) on a sentence you select. If nothing needs fixing, the card says <em>Your text is correct</em> instead of rewording you for the sake of it. When something is wrong, each fix is underlined and named.</p>
             <a class="more" href="guide.html#suggestions">How suggestions work →</a>
           </div>
           <div class="shot"><img src="assets/suggestions-correct.png" width="460" height="304" loading="lazy"
@@ -322,7 +331,7 @@
           <div class="feature-copy">
             <p class="tagline">Meaning &amp; translation</p>
             <h3>Understand any word or paragraph in your language</h3>
-            <p>Select a word you don't know: you get its simple meaning, the same in Hindi, Gujarati or 15 other languages, and an example. Select a paragraph and open the Meaning tab: it is said again in simple English and in your language. Change the language right on the card.</p>
+            <p>Select a word you don't know: you get its simple meaning, the same in Hindi, Gujarati or 14 other languages, and an example. Select a paragraph and open the Meaning tab: it is said again in simple English and in your language. Change the language right on the card.</p>
             <a class="more" href="guide.html#meaning">Meanings and languages →</a>
           </div>
           <div class="shot"><img src="assets/meaning-languages.png" width="360" height="461" loading="lazy"
@@ -443,19 +452,19 @@
               <tr><th scope="col">What it does</th><th scope="col">Passed every check</th><th scope="col">Typical time</th></tr>
             </thead>
             <tbody>
-              <tr><td>Coding agent prompt: full requests</td><td>24 / 25</td><td>0.8 s</td></tr>
-              <tr><td>Coding agent prompt: short and angry ones</td><td>34 / 36</td><td>0.3 s</td></tr>
-              <tr><td>Rephrase (all three versions)</td><td>24 / 25</td><td>2.2 s</td></tr>
-              <tr><td>Grammar check: correct text called correct</td><td>12 / 12</td><td rowspan="2">1.0 s</td></tr>
-              <tr><td>Grammar check: mistakes found</td><td>12 / 12</td></tr>
-              <tr><td>Reply to chats and emails (request in Gujarati, Hindi, Hinglish, English or none; tones)</td><td>40 / 41</td><td>0.8 s</td></tr>
-              <tr><td>Ask NikharAI about selected text</td><td>98 / 108</td><td>0.8 s</td></tr>
-              <tr><td>Ask about a screenshot</td><td>15 / 19</td><td>3.0 s</td></tr>
-              <tr><td>Meaning in English / Hindi / Gujarati</td><td>12 / 12 each</td><td>0.8 / 1.2 / 1.7 s</td></tr>
+              <tr><th scope="row">Coding agent prompt: full requests</th><td>23–24 / 25</td><td>0.8 s</td></tr>
+              <tr><th scope="row">Coding agent prompt: short and angry ones</th><td>34 / 36</td><td>0.3 s</td></tr>
+              <tr><th scope="row">Rephrase (all three versions)</th><td>23 / 25</td><td>2.0 s</td></tr>
+              <tr><th scope="row">Grammar check: correct text called correct</th><td>11–12 / 12</td><td rowspan="2">1.0 s</td></tr>
+              <tr><th scope="row">Grammar check: mistakes found</th><td>11–12 / 12</td></tr>
+              <tr><th scope="row">Reply to chats and emails (request in Gujarati, Hindi, Hinglish, English or none; tones)</th><td>40 / 41</td><td>0.8 s</td></tr>
+              <tr><th scope="row">Ask NikharAI about selected text</th><td>98 / 108</td><td>0.8 s</td></tr>
+              <tr><th scope="row">Ask about a screenshot</th><td>15 / 19</td><td>3.0 s</td></tr>
+              <tr><th scope="row">Meaning in English / Hindi / Gujarati</th><td>12 / 12 each</td><td>0.8 / 1.2 / 1.7 s</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note">Measured with Gemma 4 E2B on a Mac with an M4 chip. Times are medians. The test samples and results are part of the project.</p>
+        <p class="note">Last measured on 11 December 2026 with Gemma 4 E2B on a Mac with an M4 chip. Times are medians. The model doesn't answer exactly the same way every time, so a range shows results that differed between runs.</p>
       </div>
     </section>
 
@@ -466,7 +475,7 @@
           <p class="kicker">Get started</p>
           <h2>Set up in a few minutes</h2>
           <ol class="steps compact">
-            <li><span class="step-n">1</span><div><h3>Download and open NikharAI</h3><p>Drag it to Applications. The first time, allow it once in System Settings › Privacy &amp; Security › Open Anyway. It lives in your menu bar.</p></div></li>
+            <li><span class="step-n">1</span><div><h3>Download and open NikharAI</h3><p>Drag it to Applications. The first time, allow it in System Settings › Privacy &amp; Security › Open Anyway (once for each version). It lives in your menu bar.</p></div></li>
             <li><span class="step-n">2</span><div><h3>Allow Accessibility</h3><p>So it can read and replace the text you select. No admin rights? It works through the clipboard instead.</p></div></li>
             <li><span class="step-n">3</span><div><h3>Get the model once</h3><p>A free 2.8 GB download, or the one you already have in Ollama. After that, no internet needed.</p></div></li>
           </ol>
@@ -474,7 +483,7 @@
         <div class="download-box">
           <img src="assets/favicon.svg" alt="" width="56" height="56">
           <h3>NikharAI for Mac</h3>
-          <p>Version 0.11.0 · 13 MB · free<br>macOS 14 or later · Apple silicon · 8 GB of memory</p>
+          <p>Version 0.11.0 · 14 MB · free<br>macOS 14 or later · Apple silicon · 8 GB of memory</p>
           <a class="btn btn-large" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download for Mac</a>
           <p class="platform-note" data-platform-note hidden></p>
           <p class="note">Not notarized by Apple, so you allow it once. <a href="guide.html#install">Step-by-step install</a> · <a href="https://github.com/paresh-112/nikharai-releases/releases">All versions and checksums</a> · Windows and Ubuntu are planned.</p>
@@ -497,7 +506,7 @@
         </details>
         <details>
           <summary>Does my text go to the internet?</summary>
-          <p>No. The model runs on your Mac and only listens on your own computer (127.0.0.1). The internet is used once, to download the model, and never with your text.</p>
+          <p>No. The model runs on your Mac and only listens on your own computer (127.0.0.1). The internet is used only to download models, straight from Hugging Face: the main model once, and the image reader if you turn it on. Never with your text.</p>
         </details>
         <details>
           <summary>Can it read screenshots?</summary>

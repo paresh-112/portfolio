@@ -6,6 +6,17 @@
   <title>NikharAI guide · Install and use NikharAI</title>
   <meta name="description" content="How to install NikharAI on your Mac, allow Accessibility, get the free model, and use suggestions, the grammar check, coding prompts, meanings, replies to chats and emails, questions about screenshots, and the launcher.">
   <link rel="canonical" href="https://pareshprajapati.netlify.app/nikharai/guide.html">
+  <meta name="author" content="Paresh Prajapati">
+  <meta property="og:title" content="How to install and use NikharAI on your Mac">
+  <meta property="og:description" content="Install NikharAI, allow Accessibility, get the free model, and use suggestions, the grammar check, coding prompts, meanings, replies and questions about screenshots.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pareshprajapati.netlify.app/nikharai/guide.html">
+  <meta property="og:site_name" content="NikharAI">
+  <meta property="og:image" content="https://pareshprajapati.netlify.app/nikharai/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NikharAI: type it your way, send it in clear English. Its card shows a corrected sentence, a shorter one and a clearer one.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -88,7 +99,8 @@
           <li>
             <h3>Download NikharAI</h3>
             <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download NikharAI.dmg</a></p>
-            <p>Version 0.11.0 · 13 MB. Your browser saves it to Downloads.</p>
+            <p>Version 0.11.0 · 14 MB. Your browser saves it to Downloads.</p>
+            <p class="tip">Want to check the download? Save <a href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg.sha256">NikharAI.dmg.sha256</a> to Downloads too, then run <code>cd ~/Downloads &amp;&amp; shasum -a 256 -c NikharAI.dmg.sha256</code> in Terminal: it should say <em>OK</em>.</p>
             <p class="platform-note" data-platform-note hidden></p>
           </li>
           <li>
@@ -98,7 +110,7 @@
           <li>
             <h3>Open it, and allow it once</h3>
             <p>Open NikharAI from Applications. Because it is free and not notarized by Apple, macOS first says it can't check the app: click <strong>Done</strong>. Then open <strong>System Settings › Privacy &amp; Security</strong>, scroll down to the message about NikharAI, click <strong>Open Anyway</strong> and confirm with your password or Touch ID.</p>
-            <p class="tip">You do this once for each version you download. NikharAI only talks to your own Mac; see <a href="#privacy">Privacy</a>.</p>
+            <p class="tip">You do this once for each version you download. NikharAI's model server only talks to your own Mac; see <a href="#privacy">Privacy</a>.</p>
           </li>
           <li>
             <h3>Finish setup</h3>
@@ -113,7 +125,7 @@
         <ol>
           <li><strong>Allow Accessibility</strong>, so NikharAI can read the text you select and put the result back. See <a href="#accessibility">below</a>.</li>
           <li><strong>Get the model.</strong> Gemma 4 E2B (2.8 GB) is recommended and downloaded once. If Ollama already has a suitable model on your Mac, NikharAI uses that file instead of downloading again.</li>
-          <li><strong>Choose your language</strong> for meanings. English is always shown; add Hindi, Gujarati or one of 15 others.</li>
+          <li><strong>Choose your language</strong> for meanings. English is always shown; add Hindi, Gujarati or one of 14 others.</li>
           <li><strong>Try it</strong> in the box: type a rough sentence, select it, and watch the card appear.</li>
         </ol>
         <p>Reopen the setup window any time from the menu bar: <em>Setup &amp; Try It…</em></p>
@@ -121,7 +133,7 @@
 
       <section id="accessibility">
         <h2>Allow Accessibility</h2>
-        <p>macOS asks you to allow apps that read and change text in other apps. NikharAI uses it only for the text you select, and only on your Mac.</p>
+        <p>macOS asks you to allow apps that read and change text in other apps. NikharAI uses it to read the text you select and the window's title (and, for Reply, the conversation around it), to put text back, and to catch <kbd>Tab</kbd> and <kbd>esc</kbd> while its card is open. It notices clicks, key presses and scrolling only to know when to show or hide its button. Nothing of it is stored or sent.</p>
         <ol>
           <li>Open <strong>System Settings › Privacy &amp; Security › Accessibility</strong>, or choose <em>Allow Accessibility…</em> in NikharAI's menu.</li>
           <li>Turn on <strong>NikharAI</strong>. If it isn't in the list, click <strong>+</strong> and choose it in Applications.</li>
@@ -229,12 +241,12 @@
             <tbody>
               <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>P</kbd></td><td>Open the panel for the selection. Alternatives in the menu: ⌃⌥R, ⌃⇧Space, ⌥⌘P.</td></tr>
               <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd></td><td>Open the launcher. Alternatives: ⌃⌥N, or ⌘Space once Spotlight's shortcut is off.</td></tr>
-              <tr><td>On the card</td><td><kbd>Tab</kbd> open Rephrase (Meaning for text you're reading), then apply the recommended version · click any version · <kbd>esc</kbd> or <strong>×</strong> close · drag to move</td></tr>
-              <tr><td>On a word's meaning card</td><td><kbd>Tab</kbd> Yes to <em>Did you mean …?</em> · <kbd>esc</kbd> close · any other key closes it and types in your app</td></tr>
-              <tr><td>In the Ask box</td><td><kbd>↩</kbd> ask (on the Reply tab: draft the reply, or change it) · <kbd>esc</kbd> close</td></tr>
+              <tr><th scope="row">On the card</th><td><kbd>Tab</kbd> open Rephrase (Meaning for text you're reading), then apply the recommended version · click any version · <kbd>esc</kbd> or <strong>×</strong> close · drag to move</td></tr>
+              <tr><th scope="row">On a word's meaning card</th><td><kbd>Tab</kbd> Yes to <em>Did you mean …?</em> · <kbd>esc</kbd> close · any other key closes it and types in your app</td></tr>
+              <tr><th scope="row">In the Ask box</th><td><kbd>↩</kbd> ask (on the Reply tab: draft the reply, or change it) · <kbd>esc</kbd> close</td></tr>
               <tr><td><kbd>⌃</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>4</kbd></td><td>Copy a picture of part of the screen (macOS), then click the NikharAI button to ask about it</td></tr>
-              <tr><td>In the panel</td><td><kbd>↩</kbd> replace or copy · <kbd>⌘</kbd><kbd>⇧</kbd><kbd>C</kbd> copy · <kbd>⌘</kbd><kbd>R</kbd> try again · <kbd>⌘</kbd><kbd>1</kbd> / <kbd>⌘</kbd><kbd>2</kbd> mode · <kbd>esc</kbd> cancel</td></tr>
-              <tr><td>In the launcher</td><td><kbd>⌘</kbd><kbd>1</kbd>–<kbd>⌘</kbd><kbd>3</kbd> run a feature · <kbd>⌘</kbd><kbd>↩</kbd> copy · <kbd>esc</kbd> close</td></tr>
+              <tr><th scope="row">In the panel</th><td><kbd>↩</kbd> replace or copy · <kbd>⌘</kbd><kbd>⇧</kbd><kbd>C</kbd> copy · <kbd>⌘</kbd><kbd>R</kbd> try again · <kbd>⌘</kbd><kbd>1</kbd> / <kbd>⌘</kbd><kbd>2</kbd> mode · <kbd>esc</kbd> cancel</td></tr>
+              <tr><th scope="row">In the launcher</th><td><kbd>⌘</kbd><kbd>1</kbd>–<kbd>⌘</kbd><kbd>3</kbd> run a feature · <kbd>⌘</kbd><kbd>↩</kbd> copy · <kbd>esc</kbd> close</td></tr>
             </tbody>
           </table>
         </div>
@@ -275,10 +287,10 @@
           <table>
             <thead><tr><th scope="col">Model</th><th scope="col">Download</th><th scope="col">Memory in use</th><th scope="col">Best for</th></tr></thead>
             <tbody>
-              <tr><td><strong>Gemma 4 E2B</strong> (recommended)</td><td>2.8 GB</td><td>~3.6 GB</td><td>Most Macs; good with Hindi and Gujarati</td></tr>
-              <tr><td>Gemma 4 E4B</td><td>4.6 GB</td><td>~5.6 GB</td><td>Better quality on 16 GB Macs</td></tr>
-              <tr><td>Qwen 3 4B</td><td>2.5 GB</td><td>~3.3 GB</td><td>An alternative to compare</td></tr>
-              <tr><td>Gemma 3 1B</td><td>0.8 GB</td><td>~1.3 GB</td><td>Macs short on memory; weaker with Gujarati</td></tr>
+              <tr><th scope="row"><strong>Gemma 4 E2B</strong> (recommended)</th><td>2.8 GB</td><td>~3.6 GB</td><td>Most Macs; good with Hindi and Gujarati</td></tr>
+              <tr><th scope="row">Gemma 4 E4B</th><td>4.6 GB</td><td>~5.6 GB</td><td>Better quality on 16 GB Macs</td></tr>
+              <tr><th scope="row">Qwen 3 4B</th><td>2.5 GB</td><td>~3.3 GB</td><td>An alternative to compare</td></tr>
+              <tr><th scope="row">Gemma 3 1B</th><td>0.8 GB</td><td>~1.3 GB</td><td>Macs short on memory; weaker with Gujarati</td></tr>
             </tbody>
           </table>
         </div>
@@ -286,6 +298,7 @@
           <li><strong>Already use Ollama?</strong> Any chat model you pulled appears under <em>Already on this Mac</em> and runs from Ollama's own file, with no second download.</li>
           <li><strong>Choose a GGUF File…</strong> runs any GGUF model on your disk.</li>
           <li>A new model is tried once before NikharAI switches to it; if it doesn't run, your current model stays.</li>
+          <li>Gemma 4 and Qwen 3 are under the Apache License 2.0. Gemma 3 1B is under Google's <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a> and <a href="https://ai.google.dev/gemma/prohibited_use_policy">Prohibited Use Policy</a>, which apply to you if you choose it.</li>
         </ul>
         <p class="tip">Accuracy is measured with the recommended model. Others may add details you didn't ask for.</p>
       </section>
@@ -296,15 +309,15 @@
           <table>
             <thead><tr><th scope="col">App</th><th scope="col">How text is read and written</th></tr></thead>
             <tbody>
-              <tr><td>Native Mac apps: Notes, Mail, TextEdit, Word</td><td>Read and replaced directly</td></tr>
-              <tr><td>Chrome, Brave and other Chromium browsers, including Gmail and Teams on the web</td><td>Read directly, pasted back</td></tr>
-              <tr><td>Microsoft Teams app</td><td>Same as Chrome (it uses Edge's web engine)</td></tr>
-              <tr><td>Safari</td><td>Click the wand; the text is copied, then pasted back</td></tr>
-              <tr><td>Terminals</td><td>The result is copied for you to paste</td></tr>
+              <tr><th scope="row">Native Mac apps: Notes, Mail, TextEdit, Word</th><td>Read and replaced directly</td></tr>
+              <tr><th scope="row">Chrome, Brave and other Chromium browsers, including Gmail and Teams on the web</th><td>Read directly, pasted back</td></tr>
+              <tr><th scope="row">Microsoft Teams app</th><td>Same as Chrome (it uses Edge's web engine)</td></tr>
+              <tr><th scope="row">Safari</th><td>Click the wand; the text is copied, then pasted back</td></tr>
+              <tr><th scope="row">Terminals</th><td>The result is copied for you to paste</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Your clipboard is put back the way it was after NikharAI pastes.</p>
+        <p>Tested in Chrome, Brave, Safari, TextEdit, Microsoft Teams and Terminal; other apps work where they show your selection to macOS, or through the clipboard. Where NikharAI borrows the clipboard (to copy a selection an app hides, or to paste), it puts yours back afterwards; clipboard history apps may still see that moment.</p>
       </section>
 
       <section id="privacy">
@@ -312,7 +325,7 @@
         <ul>
           <li>Your text goes only to the model server on <code>127.0.0.1</code>, inside your Mac.</li>
           <li>The only downloads are the model you choose and, if you turn on asking about images, the image reader.</li>
-          <li>The model server answers only NikharAI: it gets a new secret key each time it starts, so no web page or other app can use it or see what it was sent.</li>
+          <li>The model server answers only NikharAI: it gets a new secret key each time NikharAI opens, so web pages and other people's accounts on the Mac can't use it or see what it was sent.</li>
           <li>There is no account and no database. Settings are stored by macOS; the glossary and downloaded models are in <code>~/Library/Application Support/NikharAI/</code>.</li>
           <li>Recent rewrites live in memory and are gone when you quit.</li>
           <li>Usage statistics are counts on your Mac (per day, feature and action), never your text.</li>
@@ -329,6 +342,7 @@
           <li>Open it and allow it once more (System Settings › Privacy &amp; Security › <em>Open Anyway</em>).</li>
           <li>Turn NikharAI on again in System Settings › Privacy &amp; Security › Accessibility. macOS treats each new version as a new app, so it asks again; if NikharAI is already listed, remove it with <strong>–</strong> and add it back.</li>
         </ol>
+        <p class="tip"><strong>Using a version before 0.11.0? Update now.</strong> In those versions, a web page open in your browser could read NikharAI's model server, including your last text. 0.11.0 and later give the server a secret key, so only NikharAI can use it.</p>
         <p>Your settings, glossary and model stay as they were.</p>
       </section>
 
@@ -364,7 +378,7 @@
         </details>
         <details>
           <summary>Still stuck?</summary>
-          <p>Open the menu › <em>Show Diagnostics Log</em>. It records what NikharAI did, never your text, so it is safe to share when you ask for help.</p>
+          <p>Open the menu › <em>Show Diagnostics Log</em>. It records what NikharAI did (in which app, when, and sizes), never your text. Glance over it before you share it when you ask for help.</p>
         </details>
       </section>
 
