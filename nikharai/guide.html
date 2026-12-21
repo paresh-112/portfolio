@@ -99,7 +99,7 @@
           <li>
             <h3>Download NikharAI</h3>
             <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download NikharAI.dmg</a></p>
-            <p>Version 0.11.1 · 14 MB. Your browser saves it to Downloads.</p>
+            <p>Version 0.11.2 · 14 MB. Your browser saves it to Downloads.</p>
             <p class="tip">Want to check the download? Save <a href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg.sha256">NikharAI.dmg.sha256</a> to Downloads too, then run <code>cd ~/Downloads &amp;&amp; shasum -a 256 -c NikharAI.dmg.sha256</code> in Terminal: it should say <em>OK</em>.</p>
             <p class="platform-note" data-platform-note hidden></p>
           </li>
@@ -129,6 +129,7 @@
           <li><strong>Try it</strong> in the box: type a rough sentence, select it, and watch the card appear.</li>
         </ol>
         <p>Reopen the setup window any time from the menu bar: <em>Setup &amp; Try It…</em></p>
+        <p>From 0.11.2, NikharAI turns on <em>Open at Login</em> the first time you open it from Applications, so it starts by itself after every restart; macOS shows a short notice when it does. Turn it off in the menu if you'd rather open it yourself.</p>
       </section>
 
       <section id="accessibility">
@@ -341,7 +342,7 @@
           <li>Quit NikharAI from its menu.</li>
           <li><a href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download the newest NikharAI.dmg</a> and drag NikharAI onto Applications, replacing the old one.</li>
           <li>Open it and allow it once more (System Settings › Privacy &amp; Security › <em>Open Anyway</em>).</li>
-          <li>Turn NikharAI on again in System Settings › Privacy &amp; Security › Accessibility. macOS treats each new version as a new app, so it asks again; if NikharAI is already listed, remove it with <strong>–</strong> and add it back.</li>
+          <li>From 0.11.2 to any later version, Accessibility stays on: every release is signed with the same certificate, so macOS knows it's the same app. Updating from 0.11.1 or earlier, turn NikharAI on once more in System Settings › Privacy &amp; Security › Accessibility; if it's already listed, remove it with <strong>–</strong> and add it back.</li>
         </ol>
         <p class="tip"><strong>Using a version before 0.11.0? Update now.</strong> In those versions, a web page open in your browser could read NikharAI's model server, including your last text. 0.11.0 and later give the server a secret key, so only NikharAI can use it.</p>
         <p>Your settings, glossary and model stay as they were.</p>
@@ -355,7 +356,7 @@
         </details>
         <details>
           <summary>It stopped working after I updated it</summary>
-          <p>Each new version needs Accessibility again. In System Settings › Privacy &amp; Security › Accessibility, remove NikharAI with <strong>–</strong>, open NikharAI, and turn it on when it asks.</p>
+          <p>Coming from 0.11.1 or earlier, the new version needs Accessibility once more; from 0.11.2 on, updates keep it. In System Settings › Privacy &amp; Security › Accessibility, remove NikharAI with <strong>–</strong>, open NikharAI, and turn it on when it asks. Keep only one copy of NikharAI on your Mac: two copies take the permission from each other.</p>
         </details>
         <details>
           <summary>The shortcut does nothing</summary>
