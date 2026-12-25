@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NikharAI · Hinglish to clear English prompts, free for Mac</title>
-  <meta name="description" content="NikharAI turns rough Hinglish and Gujarati into clear prompts for your AI coding agent, checks your English, drafts replies to chats and emails in any tone, and explains any word, paragraph or screenshot in your language. Free, and it runs entirely on your Mac.">
+  <title>NikharAI · Hinglish to clear English, free for Mac, Windows and Ubuntu</title>
+  <meta name="description" content="NikharAI turns rough Hinglish and Gujarati into clear prompts for your AI coding agent, checks your English, drafts replies to chats and emails in any tone, and explains any word or paragraph in your language. Free for Mac, Windows and Ubuntu, and it runs entirely on your own computer.">
   <meta property="og:title" content="NikharAI · Type it your way. Send it in clear English.">
-  <meta property="og:description" content="Clear prompts for your AI coding agent from Hindi, Gujarati or English. Replies to chats and emails in six tones. Ask about any screenshot. Meanings in your language. Free and fully on your Mac.">
+  <meta property="og:description" content="Clear prompts for your AI coding agent from Hindi, Gujarati or English. Replies to chats and emails in six tones. Meanings in your language. Free for Mac, Windows and Ubuntu, and fully on your own computer.">
   <meta property="og:type" content="website">
 
   <meta property="og:url" content="https://pareshprajapati.netlify.app/nikharai/">
@@ -26,18 +26,22 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "NikharAI",
-    "operatingSystem": "macOS 14 or later (Apple silicon)",
+    "operatingSystem": "macOS 14 or later (Apple silicon), Windows 10 or 11 (64-bit), Ubuntu 22.04 or later (64-bit)",
     "applicationCategory": "DeveloperApplication",
-    "description": "Turns Hinglish and Gujarati into clear English prompts for AI coding agents, checks English grammar and explains text in 17 languages, with a free model that runs on your Mac.",
+    "description": "Turns Hinglish and Gujarati into clear English prompts for AI coding agents, checks English grammar and explains text in 17 languages, with a free model that runs on your own computer.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "softwareVersion": "0.11.2",
+    "softwareVersion": "0.11.2 for macOS, 0.1.0 (beta) for Windows and Ubuntu",
     "image": "https://pareshprajapati.netlify.app/nikharai/assets/og-card.png",
     "screenshot": "https://pareshprajapati.netlify.app/nikharai/assets/suggestions-fixed.png",
     "inLanguage": ["en", "hi", "gu"],
     "isAccessibleForFree": true,
     "url": "https://pareshprajapati.netlify.app/nikharai/",
     "author": { "@type": "Person", "name": "Paresh Prajapati", "url": "https://pareshprajapati.netlify.app/" },
-    "downloadUrl": "https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg"
+    "downloadUrl": [
+      "https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg",
+      "https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.1.0/NikharAI-Setup.exe",
+      "https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.1.0/NikharAI_amd64.deb"
+    ]
   }
   </script>
 </head>
@@ -67,19 +71,23 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="pill"><span class="dot" aria-hidden="true"></span> Free · Runs on your Mac · No account</p>
+          <p class="pill"><span class="dot" aria-hidden="true"></span> Free · Runs on your computer · No account</p>
           <h1>Type it your way.<br><span class="glow">Send it in clear English.</span></h1>
-          <p class="lede">NikharAI turns rough Hinglish and Gujarati into clear prompts for your AI coding agent, checks your English with one click or <kbd>Tab</kbd>, drafts replies to your chats and emails in any tone, and explains any word, paragraph or screenshot in your own language.</p>
+          <p class="lede">NikharAI turns rough Hinglish and Gujarati into clear prompts for your AI coding agent, checks your English with one click or <kbd>Tab</kbd>, drafts replies to your chats and emails in any tone, and explains any word or paragraph in your own language. On a Mac, it reads screenshots too.</p>
           <div class="cta-row">
-            <a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download for Mac</a>
+            <a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download="named">Download for Mac</a>
             <a class="btn btn-ghost" href="#demo">See it work</a>
           </div>
-          <p class="cta-note">Version 0.11.2 · 14 MB · free</p>
           <p class="platform-note" data-platform-note hidden></p>
+          <ul class="systems" aria-label="Downloads" data-systems>
+            <li data-system="mac"><a href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-file="mac"><strong>Mac</strong> 0.11.2 · 14 MB</a></li>
+            <li data-system="windows"><a href="https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.1.0/NikharAI-Setup.exe" data-file="windows"><strong>Windows</strong> 0.1.0 · beta</a></li>
+            <li data-system="ubuntu"><a href="https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.1.0/NikharAI_amd64.deb" data-file="ubuntu"><strong>Ubuntu</strong> 0.1.0 · beta</a></li>
+          </ul>
           <ul class="facts" aria-label="At a glance">
             <li>Works in any app</li>
             <li><span lang="hi">हिंदी</span> · <span lang="gu">ગુજરાતી</span> · English</li>
-            <li>macOS 14+ · Apple silicon</li>
+            <li>macOS 14+ · Windows 10 and 11 · Ubuntu 22.04+</li>
           </ul>
         </div>
 
@@ -106,7 +114,7 @@
     <!-- Numbers -->
     <section class="numbers" aria-label="NikharAI in numbers">
       <div class="wrap numbers-grid">
-        <div><strong>0 bytes</strong><span>of your text leave your Mac</span></div>
+        <div><strong>0 bytes</strong><span>of your text leave your computer</span></div>
         <div><strong>3 in · 17 out</strong><span>write in Hindi, Gujarati or English; read meanings in 17 languages</span></div>
         <div><strong>~2 s</strong><span>for three suggestions on an M4 Mac</span></div>
         <div><strong>₹0</strong><span>no plan, no trial, no API key, ever</span></div>
@@ -116,11 +124,11 @@
     <!-- Works in -->
     <section class="works" aria-label="Works where you write">
       <div class="wrap works-row">
-        <p>Tested in</p>
+        <p>Tested on a Mac in</p>
         <ul>
           <li>Chrome</li><li>Safari</li><li>Brave</li><li>TextEdit</li><li>Microsoft Teams</li><li>Terminal</li>
         </ul>
-        <p class="note">Other apps work where they show your selection to macOS, or through the clipboard.</p>
+        <p class="note">Other apps work where they share your selection, or through the clipboard. <a href="#windows-ubuntu">Windows and Ubuntu</a> are in beta.</p>
       </div>
     </section>
 
@@ -129,7 +137,7 @@
       <div class="wrap">
         <p class="kicker">Try it</p>
         <h2>Six ways to help, one click each</h2>
-        <p class="section-lede">Everything below is real output from NikharAI's free, on-device model. Pick what you want it to do, and try the tone buttons on Reply.</p>
+        <p class="section-lede">Everything below is real output from NikharAI's free, on-device model, made on a Mac. Pick what you want it to do, and try the tone buttons on Reply.</p>
 
         <div class="demo" data-demo>
           <div class="tabs" role="tablist" aria-label="What NikharAI does">
@@ -146,12 +154,12 @@
               <div class="io-in">
                 <p class="io-label">You select, in any app</p>
                 <p class="selected"><mark>bhai login page pe galat password dalne pe koi error message nahi dikhta, user confuse ho jata hai. LoginForm.tsx me error dikhana hai, baaki design same rakhna</mark></p>
-                <p class="io-hint">then press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>P</kbd></p>
+                <p class="io-hint">then press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>P</kbd> on a Mac, or <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span> and <strong>Coding prompt</strong> on Windows and Ubuntu</p>
               </div>
               <div class="io-out">
                 <p class="io-label">NikharAI writes</p>
 <pre class="out">On the <code>LoginForm.tsx</code> page, please display an error message when an incorrect password is entered so the user is not confused. Keep the rest of the design the same.</pre>
-                <p class="io-hint"><kbd>↩</kbd> replaces your text · nothing you didn't ask for is added</p>
+                <p class="io-hint"><strong>Replace</strong> puts it in place of your text · nothing you didn't ask for is added</p>
               </div>
             </div>
           </div>
@@ -161,7 +169,7 @@
               <div class="io-in">
                 <p class="io-label">You select</p>
                 <p class="selected"><mark>bhai login page pe galat password dalne pe koi error message nahi dikhta, user confuse ho jata hai. LoginForm.tsx me error dikhana hai, baaki design same rakhna</mark></p>
-                <p class="io-hint">the card appears beside it on its own</p>
+                <p class="io-hint">on a Mac the card appears beside it on its own; on Windows and Ubuntu, press <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span></p>
               </div>
               <div class="io-out">
                 <p class="io-label">Three ways to say it</p>
@@ -170,7 +178,7 @@
                   <li><span class="tag">Shorter</span>Display an error in <code>LoginForm.tsx</code> for incorrect passwords on the login page to avoid user confusion, keeping the design consistent.</li>
                   <li><span class="tag">Clearest</span>Add an error message in <code>LoginForm.tsx</code> for incorrect passwords on the login page to improve user experience, maintaining the existing design.</li>
                 </ol>
-                <p class="io-hint"><kbd>Tab</kbd> opens them · <kbd>Tab</kbd> again applies the recommended one · or click any</p>
+                <p class="io-hint"><kbd>Tab</kbd> opens them · <kbd>Tab</kbd> again applies the recommended one · or pick any</p>
               </div>
             </div>
           </div>
@@ -234,7 +242,7 @@
                   <figure class="choice"><figcaption>Funky</figcaption><p class="out">Bet! API docs are coming by Friday, but that webhook section? That's a Monday thing, fam. 😉🚀</p></figure>
                   <figure class="choice"><figcaption>Angry</figcaption><p class="out">Yes, I'll send the API docs by Friday, but the webhook section will be ready on Monday. Don't expect anything sooner.</p></figure>
                 </div>
-                <p class="io-hint">The first draft is polite; a tone button rewrites it · <strong>Insert</strong> puts it in the message box, and you press send</p>
+                <p class="io-hint">The first draft is polite; a tone button rewrites it · on a Mac, <strong>Insert</strong> puts it in the message box; on Windows and Ubuntu you copy it · you always press send</p>
               </div>
             </div>
           </div>
@@ -242,7 +250,7 @@
           <div class="panel" role="tabpanel" id="panel-image" aria-labelledby="tab-image">
             <div class="io">
               <div class="io-in">
-                <p class="io-label">You copy a screenshot with <kbd>⌃</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>4</kbd></p>
+                <p class="io-label">On a Mac, you copy a screenshot with <kbd>⌃</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>4</kbd></p>
                 <img class="shot-in" src="assets/demo-build-error.png" width="900" height="330" loading="lazy"
                      alt="A terminal: swift build fails with error: cannot find 'fetchUser' in scope, in ProfileView.swift at line 42, column 20, and a warning at line 57.">
                 <p class="io-label io-gap">click the NikharAI button and ask</p>
@@ -254,7 +262,7 @@
                 <div class="choices">
                   <figure class="choice"><figcaption>In Gujarati, your meaning language</figcaption><div class="out" lang="gu"><p>તમને જે ભૂલ આવી છે તે નીચે મુજબ છે:</p><ol><li><code>error: cannot find 'fetchUser' in scope</code> એ ભૂલ છે, જે <code>ProfileView.swift</code> ફાઇલની લાઇન 42, કોલમ 20 પર આવી છે. આનો અર્થ એ છે કે કોડમાં <code>fetchUser</code> નામનું ફંક્શન અથવા પ્રોપ (property) સ્કોપમાં મળી રહ્યું નથી.</li><li><code>warning: variable 'count' was never mutated</code> એ ચેતવણી છે, જે <code>ProfileView.swift</code> ફાઇલની લાઇન 57, કોલમ 13 પર છે. આનો અર્થ એ છે કે <code>count</code> નામનું વેરીએબલ ક્યારેય બદલવામાં આવ્યું નથી.</li><li><code>error: fatalError</code> એ અંતિમ ભૂલ છે જે બિલ્ડ પ્રક્રિયાને રોકે છે.</li></ol><p>આ ભૂલને ઠીક કરવા માટે, તમારે <code>ProfileView.swift</code> ફાઇલની લાઇન 42 પર <code>fetchUser</code> નો યોગ્ય ઉપયોગ અથવા તેને યોગ્ય રીતે ઇમ્પોર્ટ (import) કરવાની જરૂર છે, અને લાઇન 57 પર <code>count</code> વેરીએબલને યોગ્ય રીતે અપડેટ કરવાની જરૂર છે.</p></div></figure>
                 </div>
-                <p class="io-hint">up to three parts of the screen per question · the image never leaves your Mac</p>
+                <p class="io-hint">only on the Mac for now · up to three parts of the screen per question · the image never leaves your Mac</p>
               </div>
             </div>
           </div>
@@ -271,17 +279,17 @@
           <li>
             <span class="step-n">1</span>
             <h3>Select your text</h3>
-            <p>In VS Code, Cursor, Slack, Teams, Gmail, Notes or a terminal. Write the way you think: Hindi, Gujarati, English or a mix.</p>
+            <p>In your code editor, chat, email, notes or a terminal. Write the way you think: Hindi, Gujarati, English or a mix.</p>
           </li>
           <li>
             <span class="step-n">2</span>
             <h3>NikharAI suggests</h3>
-            <p>A small card appears beside the selection without taking your focus: Rephrase, Meaning, Reply and Coding prompt are one click away, and a box takes any other request.</p>
+            <p>On a Mac, a small card appears beside the selection. On Windows and Ubuntu, press <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span> to open it. Rephrase, Meaning, Reply and Coding prompt are one click away, and a box takes any other request.</p>
           </li>
           <li>
             <span class="step-n">3</span>
             <h3>Keep the one you like</h3>
-            <p><strong>Replace</strong> puts new text in place of yours; <kbd>Tab</kbd> twice applies the recommended rephrasing. <kbd>esc</kbd> or simply typing closes it. Where an app hides its selection, NikharAI borrows the clipboard for a moment and then puts yours back.</p>
+            <p><strong>Replace</strong> puts new text in place of yours; <kbd>Tab</kbd> twice applies the recommended rephrasing. <kbd>esc</kbd> closes the card. Where an app hides its selection, NikharAI borrows the clipboard for a moment and then puts yours back.</p>
           </li>
         </ol>
       </div>
@@ -298,7 +306,7 @@
             <p class="tagline">Ask NikharAI</p>
             <h3>Ask anything about the text you selected</h3>
             <p>The card opens like a chat: NikharAI's features are one click away, and a box takes any other request in your own words, such as <em>make it formal</em>, <em>reply politely that we're ready</em>, <em>what does this error mean?</em> or <em>now in Gujarati</em>. Answers are short and in your language, and follow-ups build on the last one. In a text box, <strong>Replace</strong> puts new text in place of yours; explanations are simply copied.</p>
-            <p>Instructions hidden in the text you select are treated as plain text, harmful requests are refused, and nothing leaves your Mac.</p>
+            <p>Instructions hidden in the text you select are treated as plain text, harmful requests are refused, and nothing leaves your computer.</p>
             <a class="more" href="guide.html#ask">Using Ask NikharAI →</a>
           </div>
           <div class="shot"><img src="assets/suggestions-ask.png" width="460" height="291" loading="lazy"
@@ -318,7 +326,7 @@
 
         <article class="feature flip">
           <div class="feature-copy">
-            <p class="tagline">Coding agent prompt · <kbd>⌃</kbd><kbd>⌥</kbd><kbd>P</kbd></p>
+            <p class="tagline">Coding agent prompt</p>
             <h3>From a rough Hinglish note to a message your agent follows</h3>
             <p>Typed in a hurry, in Hinglish, short forms or anger? It comes back in clear, polite English, about as long as you wrote it, with the swearing left out and your point kept. File names, functions and errors are copied exactly, and NikharAI never invents a requirement. Paste it into Claude Code, Cursor, Codex or Copilot.</p>
             <a class="more" href="guide.html#coding-prompt">Using the coding prompt →</a>
@@ -342,8 +350,9 @@
           <div class="feature-copy">
             <p class="tagline">Reply</p>
             <h3>Answer a chat or an email in your own words</h3>
-            <p>Select a conversation in Teams, Google Chat, Slack, WhatsApp, Gmail or Outlook, click <strong>Reply</strong> and type what you want to say: in Gujarati, Hindi, Hinglish or English, as roughly as you like. NikharAI reads the chat above your selection and writes the reply in English, whatever language the chat is in, keeping every point you gave and adding none. Leave the box empty and it drafts what the conversation needs, without answering yes or no or promising a date for you.</p>
-            <p>It knows which messages are yours and who you are answering, so the reply is always in your voice. Pick a tone (Polite, Formal, Friendly, Short, Funky or Angry), name one as you type (<em>gusse wala reply de</em>), or ask for a change. Angry stays firm, never insulting. <strong>Insert</strong> puts the reply in the app's message box; you read it and press send.</p>
+            <p>Select a conversation in Teams, Google Chat, Slack, WhatsApp, Gmail or Outlook, click <strong>Reply</strong> and type what you want to say: in Gujarati, Hindi, Hinglish or English, as roughly as you like. NikharAI writes the reply in English, whatever language the chat is in, keeping every point you gave and adding none. Leave the box empty and it drafts what the conversation needs, without answering yes or no or promising a date for you.</p>
+            <p>Pick a tone (Polite, Formal, Friendly, Short, Funky or Angry), name one as you type (<em>gusse wala reply de</em>), or ask for a change. Angry stays firm, never insulting. You read it and press send yourself.</p>
+            <p>On a Mac, NikharAI also reads the chat above your selection, knows which messages are yours, and <strong>Insert</strong> puts the reply in the app's message box. On Windows and Ubuntu, select the whole part you're answering, then copy the reply.</p>
             <a class="more" href="guide.html#reply">Drafting replies →</a>
           </div>
           <div class="shot"><img src="assets/suggestions-reply.png" width="460" height="339" loading="lazy"
@@ -351,7 +360,7 @@
         </article>
         <article class="feature">
           <div class="feature-copy">
-            <p class="tagline">Ask about images · <kbd>⌃</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>4</kbd></p>
+            <p class="tagline">Ask about images <span class="badge">Mac only for now</span></p>
             <h3>Point at an error, a chart or a chat, and ask</h3>
             <p>Copy a screenshot with <kbd>⌃</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>4</kbd>, or copy any image, and click the NikharAI button that appears. Ask in your own words: <em>aa error shu che?</em>, <em>which line fails?</em>, <em>reply to this</em>. The square box on the card takes up to three parts of the screen for one question.</p>
             <p>A free image reader (557 MB) runs on your Mac like the rest. Until you click, NikharAI only notices that an image was copied, never what it shows, and it needs no screen recording permission.</p>
@@ -364,13 +373,13 @@
         <div class="cards">
           <div class="card">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="m20.2 18.2 1.8 1.8"/></svg>
-            <h3>Launcher</h3>
+            <h3>Launcher <span class="badge">Mac</span></h3>
             <p>Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd>, type or paste anything, and pick a feature, like Spotlight.</p>
           </div>
           <div class="card">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>
             <h3>Works without admin rights</h3>
-            <p>On a locked-down work Mac, copy your text, press the shortcut, and the result is copied back.</p>
+            <p>On a locked-down work Mac, copy your text, press the shortcut, and the result is copied back. On Windows, NikharAI installs just for you, so no administrator has to help.</p>
           </div>
           <div class="card">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
@@ -380,11 +389,11 @@
           <div class="card">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 2 12l3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
             <h3>Cards that stay out of the way</h3>
-            <p>They never take focus from your app, you can drag them anywhere, and once you're using one it stays while you look something up elsewhere.</p>
+            <p>Drag them anywhere. Once you're using one, it stays while you look something up elsewhere. On a Mac they never take focus from your app.</p>
           </div>
           <div class="card">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
-            <h3>Already using Ollama?</h3>
+            <h3>Already using Ollama? <span class="badge">Mac</span></h3>
             <p>NikharAI can run a model you already pulled, so there is nothing more to download.</p>
           </div>
           <div class="card">
@@ -396,20 +405,65 @@
       </div>
     </section>
 
+    <!-- Windows and Ubuntu -->
+    <section class="section alt" id="windows-ubuntu">
+      <div class="wrap">
+        <p class="kicker">New · beta</p>
+        <h2>Now on Windows and Ubuntu</h2>
+        <p class="section-lede">Select text, press <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span>, and NikharAI's card opens. It is the first version for these systems, so expect some rough edges. It does less than the Mac app, and it is slower than on a Mac with Apple silicon.</p>
+
+        <div class="pair">
+          <figure id="screenshot-windows">
+            <div class="shot"><img src="assets/card-windows.png" width="480" loading="lazy" alt="NikharAI's card on Windows, with the selected text on top and buttons for Rephrase, Meaning, Reply and Coding prompt."></div>
+            <figcaption>On Windows</figcaption>
+          </figure>
+          <figure id="screenshot-ubuntu">
+            <div class="shot"><img src="assets/card-ubuntu.png" width="480" loading="lazy" alt="NikharAI's card on Ubuntu, with the selected text on top and buttons for Rephrase, Meaning, Reply and Coding prompt."></div>
+            <figcaption>On Ubuntu</figcaption>
+          </figure>
+        </div>
+
+        <div class="pair lists">
+          <div>
+            <h3>What works in the beta</h3>
+            <ul>
+              <li>Ask, Rephrase with the grammar check, Meaning and Summary, Reply, and Coding prompt</li>
+              <li><strong>Replace</strong> puts the new text where your old text was</li>
+              <li>On Ubuntu's usual desktop (Wayland), NikharAI copies the text and you press <span class="keys"><kbd>Ctrl</kbd><kbd>V</kbd></span></li>
+              <li>Meanings in 17 languages, and your own list of words to keep as they are</li>
+              <li>The same privacy: no account, and your text stays on your computer</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Only on the Mac for now</h3>
+            <ul>
+              <li>The card or button that appears by itself when you select text</li>
+              <li>Questions about images and parts of the screen</li>
+              <li>Reading the chat around a short selection, and putting the reply in the message box</li>
+              <li><em>Did you mean …?</em> for a misspelled word</li>
+              <li>The launcher and the usage statistics</li>
+              <li>Using a model you already have in Ollama</li>
+            </ul>
+          </div>
+        </div>
+        <p class="downloads-note"><a class="more" href="guide.html#windows-ubuntu">Using NikharAI on Windows and Ubuntu →</a></p>
+      </div>
+    </section>
+
     <!-- Privacy -->
     <section class="section dark" id="privacy">
       <div class="wrap privacy-grid">
         <div>
           <p class="kicker">Private by design</p>
-          <h2>Your words never leave your Mac</h2>
+          <h2>Your words never leave your computer</h2>
           <p class="section-lede">NikharAI runs a free, open-weight language model (Gemma 4 E2B, 4-bit, 2.8 GB) with llama.cpp, on your own computer. Turn off Wi-Fi and it works the same.</p>
         </div>
         <ul class="checks">
           <li>No account, no API key, no subscription</li>
           <li>No analytics and no cloud calls with your text</li>
-          <li>Password fields are never read</li>
-          <li>Recent rewrites are kept in memory only, never on disk</li>
-          <li>Usage statistics stay on your Mac: counts only, never your text</li>
+          <li>On a Mac and on Windows, password fields are never read</li>
+          <li>Your text and the answers are kept in memory only, never on disk</li>
+          <li>The Mac app's usage statistics stay on your Mac: counts only, never your text</li>
           <li>Its diagnostics log never contains your text</li>
           <li>The model answers only NikharAI: a new key each launch, so no web page or other app can use it</li>
           <li>Free: no paid plan, no trial, no ads</li>
@@ -429,7 +483,7 @@
             </thead>
             <tbody>
               <tr><th scope="row">Price</th><td class="us">Free</td><td>Often a monthly plan</td></tr>
-              <tr><th scope="row">Where your text goes</th><td class="us">Stays on your Mac</td><td>Sent to the company's servers</td></tr>
+              <tr><th scope="row">Where your text goes</th><td class="us">Stays on your computer</td><td>Sent to the company's servers</td></tr>
               <tr><th scope="row">Account</th><td class="us">None</td><td>Usually required</td></tr>
               <tr><th scope="row">Without internet</th><td class="us">Works the same</td><td>Stops working</td></tr>
               <tr><th scope="row">Hinglish and Gujarati input</th><td class="us">Built for it</td><td>Varies</td></tr>
@@ -464,30 +518,53 @@
             </tbody>
           </table>
         </div>
-        <p class="note">Last measured on 11 December 2026 with Gemma 4 E2B on a Mac with an M4 chip. Times are medians. The model doesn't answer exactly the same way every time, so a range shows results that differed between runs.</p>
+        <p class="note">Last measured on 11 December 2026 with Gemma 4 E2B on a Mac with an M4 chip. Times are medians. The model doesn't answer exactly the same way every time, so a range shows results that differed between runs. The Windows and Ubuntu beta uses the same model and instructions, but takes longer.</p>
       </div>
     </section>
 
-    <!-- Get started -->
+    <!-- Get started: one card per system; app.js moves the visitor's own to the front -->
     <section class="section" id="start">
-      <div class="wrap get-grid">
-        <div>
-          <p class="kicker">Get started</p>
-          <h2>Set up in a few minutes</h2>
-          <ol class="steps compact">
-            <li><span class="step-n">1</span><div><h3>Download and open NikharAI</h3><p>Drag it to Applications. The first time, allow it in System Settings › Privacy &amp; Security › Open Anyway (once for each version). It lives in your menu bar.</p></div></li>
-            <li><span class="step-n">2</span><div><h3>Allow Accessibility</h3><p>So it can read and replace the text you select. No admin rights? It works through the clipboard instead.</p></div></li>
-            <li><span class="step-n">3</span><div><h3>Get the model once</h3><p>A free 2.8 GB download, or the one you already have in Ollama. After that, no internet needed.</p></div></li>
-          </ol>
+      <div class="wrap">
+        <p class="kicker">Get started</p>
+        <h2>Download NikharAI</h2>
+        <p class="section-lede">Free on all three systems. After you install it, NikharAI downloads its free model once. After that it needs no internet.</p>
+        <p class="platform-note" data-platform-note hidden></p>
+        <div class="downloads" data-systems>
+          <article class="download" data-system="mac">
+            <h3>Mac <span class="badge yours" data-own hidden>Your system</span></h3>
+            <p>Version 0.11.2 · 14 MB<br>macOS 14 or later · Apple silicon (M1 or later) · 8 GB of memory</p>
+            <a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg">Download for Mac</a>
+            <ol>
+              <li>Drag NikharAI to Applications and open it.</li>
+              <li>The first time, allow it in System Settings › Privacy &amp; Security › <em>Open Anyway</em>. It isn't notarized by Apple, so macOS asks once for each version.</li>
+              <li>Allow Accessibility, so it can read and replace the text you select, and get the model: 2.8 GB, or the one you already have in Ollama.</li>
+            </ol>
+            <p class="note"><a href="guide.html#install-mac">Step by step on a Mac</a></p>
+          </article>
+          <article class="download" data-system="windows">
+            <h3>Windows <span class="badge">Beta</span> <span class="badge yours" data-own hidden>Your system</span></h3>
+            <p>Version 0.1.0<br>Windows 10 or 11, 64-bit Intel or AMD · 8 GB of memory, or 4 GB with the smallest model</p>
+            <a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.1.0/NikharAI-Setup.exe">Download for Windows</a>
+            <ol>
+              <li>Open NikharAI-Setup.exe. No administrator rights needed.</li>
+              <li>Windows may say <em>Windows protected your PC</em>, because the installer isn't signed. Click <em>More info</em>, then <em>Run anyway</em>.</li>
+              <li>Get the model (2.8 GB) in the window that opens. Then select text anywhere and press <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span>.</li>
+            </ol>
+            <p class="note"><a href="guide.html#install-windows">Step by step on Windows</a></p>
+          </article>
+          <article class="download" data-system="ubuntu">
+            <h3>Ubuntu <span class="badge">Beta</span> <span class="badge yours" data-own hidden>Your system</span></h3>
+            <p>Version 0.1.0<br>Ubuntu 22.04 or later, 64-bit Intel or AMD · 8 GB of memory, or 4 GB with the smallest model</p>
+            <a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.1.0/NikharAI_amd64.deb">Download for Ubuntu</a>
+            <ol>
+              <li>In a terminal, in your Downloads folder, run <code>sudo apt install ./NikharAI_amd64.deb</code></li>
+              <li>Open NikharAI and get the model (2.8 GB).</li>
+              <li>If the window shows <em>Add the shortcut</em>, click it once. Then select text anywhere and press <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span>.</li>
+            </ol>
+            <p class="note"><a href="guide.html#install-ubuntu">Step by step on Ubuntu</a></p>
+          </article>
         </div>
-        <div class="download-box">
-          <img src="assets/favicon.svg" alt="" width="56" height="56">
-          <h3>NikharAI for Mac</h3>
-          <p>Version 0.11.2 · 14 MB · free<br>macOS 14 or later · Apple silicon · 8 GB of memory</p>
-          <a class="btn btn-large" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download for Mac</a>
-          <p class="platform-note" data-platform-note hidden></p>
-          <p class="note">Not notarized by Apple, so you allow it once. <a href="guide.html#install">Step-by-step install</a> · <a href="https://github.com/paresh-112/nikharai-releases/releases">All versions and checksums</a> · Windows and Ubuntu are planned.</p>
-        </div>
+        <p class="note downloads-note"><a href="https://github.com/paresh-112/nikharai-releases/releases">All versions</a> are on GitHub. On another Linux system? The Ubuntu package is only made for Ubuntu.</p>
       </div>
     </section>
 
@@ -501,16 +578,24 @@
           <p>Yes. There is no paid plan, no trial and no account. The model it runs is free and open-weight.</p>
         </details>
         <details>
+          <summary>What is different in the Windows and Ubuntu beta?</summary>
+          <p>You open the card with a shortcut, <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span>; it doesn't appear by itself. Ask, Rephrase, Meaning, Reply and Coding prompt are there. Questions about images, <em>Did you mean …?</em>, the launcher, usage statistics and Ollama's models are only on the Mac for now. The beta is also slower than a Mac with Apple silicon. See <a href="guide.html#desktop-differences">the full list</a>.</p>
+        </details>
+        <details>
+          <summary>Why does Windows say it protected my PC?</summary>
+          <p>Windows shows this for apps that aren't signed with a paid certificate. NikharAI is free and its installer isn't signed. If you downloaded it from this page, click <em>More info</em>, then <em>Run anyway</em>.</p>
+        </details>
+        <details>
           <summary>Why does macOS ask me to allow it the first time?</summary>
           <p>Apple only skips that question for apps notarized through its paid developer program. NikharAI is free and isn't notarized, so the first time you open it, go to System Settings › Privacy &amp; Security and click <em>Open Anyway</em>. You only do this once per version.</p>
         </details>
         <details>
           <summary>Does my text go to the internet?</summary>
-          <p>No. The model runs on your Mac and only listens on your own computer (127.0.0.1). The internet is used only to download models, straight from Hugging Face (the main model once, and the image reader if you turn it on), and, from 0.11.1, to read the newest version number from GitHub once a day so NikharAI can tell you when an update is out. Never with your text; turn the update check off in the menu.</p>
+          <p>No. The model runs on your computer and only listens there (127.0.0.1). NikharAI uses the internet for two things: to download the models you choose from Hugging Face, and to read the newest version number from GitHub once a day, so it can tell you about an update. Neither includes your text. You can turn the update check off: in the menu on a Mac, in NikharAI's settings on Windows and Ubuntu.</p>
         </details>
         <details>
           <summary>Can it read screenshots?</summary>
-          <p>Yes. Turn it on once in NikharAI's menu (Ask About Copied Images): it downloads a free image reader of 557 MB. Then copy a screenshot with ⌃⇧⌘4 and click the NikharAI button, or use the square box on the Ask card. The picture is read on your Mac, like your text.</p>
+          <p>On a Mac, yes; not yet on Windows and Ubuntu. Turn it on once in NikharAI's menu (Ask About Copied Images): it downloads a free image reader of 557 MB. Then copy a screenshot with ⌃⇧⌘4 and click the NikharAI button, or use the square box on the Ask card. The picture is read on your Mac, like your text.</p>
         </details>
         <details>
           <summary>Which languages can I write in?</summary>
@@ -518,15 +603,15 @@
         </details>
         <details>
           <summary>Which apps does it work in?</summary>
-          <p>Any app where you can select text: code editors like VS Code and Cursor, Slack, Teams, browsers, Mail, Notes and terminals. Where an app can't replace a selection, NikharAI copies the result for you to paste.</p>
+          <p>Any app where you can select text: code editors, chat apps, browsers, email, notes and terminals. Where text can't be replaced, as in a terminal, you copy the result and paste it yourself. On Ubuntu's Wayland desktop that is always so: NikharAI copies the text, and you press <span class="keys"><kbd>Ctrl</kbd><kbd>V</kbd></span>.</p>
         </details>
         <details>
           <summary>Will it change what I meant?</summary>
           <p>It is built not to. Every rewrite keeps your file names, code and limits, never adds a requirement you didn't ask for, and is checked before you see it. For English that is already correct, it says so and changes nothing.</p>
         </details>
         <details>
-          <summary>Which Macs does it run on?</summary>
-          <p>Macs with Apple silicon (M1 or later) on macOS 14 or later, with 8 GB of memory or more. Larger optional models need 16 GB.</p>
+          <summary>Which computers does it run on?</summary>
+          <p>Macs with Apple silicon (M1 or later) on macOS 14 or later, with 8 GB of memory or more. In beta: PCs with 64-bit Windows 10 or 11, or Ubuntu 22.04 or later, with an Intel or AMD processor. They need 8 GB of memory for the recommended model, or 4 GB for the smallest one. The larger optional model needs 16 GB on every system.</p>
         </details>
         <p class="faq-more">More in the <a href="guide.html">full guide</a>, including <a href="guide.html#troubleshooting">troubleshooting</a>.</p>
       </div>
@@ -536,7 +621,7 @@
     <section class="closing">
       <div class="wrap">
         <h2>Think in your language.<br>Ship in clear English.</h2>
-        <a class="btn btn-large" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download NikharAI, free</a>
+        <a class="btn btn-large" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download="named">Download for Mac</a>
       </div>
     </section>
   </main>
@@ -545,7 +630,7 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="24" height="24"><span>NikharAI</span></a>
-        <p><span lang="hi">निखार</span> means polish: your words, made clear. Free and private, on your Mac.</p>
+        <p><span lang="hi">निखार</span> means polish: your words, made clear. Free and private, on your own computer.</p>
         <p class="made-by">Designed and built by <a href="https://pareshprajapati.netlify.app/">Paresh Prajapati</a>.</p>
       </div>
       <nav aria-label="Product">
@@ -559,6 +644,7 @@
         <h2>Guide</h2>
         <a href="guide.html#install">Install</a>
         <a href="guide.html#using">Using NikharAI</a>
+        <a href="guide.html#windows-ubuntu">Windows and Ubuntu</a>
         <a href="guide.html#shortcuts">Shortcuts</a>
         <a href="guide.html#troubleshooting">Troubleshooting</a>
       </nav>
