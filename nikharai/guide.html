@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NikharAI guide · Install and use NikharAI</title>
-  <meta name="description" content="How to install NikharAI on your Mac, allow Accessibility, get the free model, and use suggestions, the grammar check, coding prompts, meanings, replies to chats and emails, questions about screenshots, and the launcher.">
+  <meta name="description" content="How to install NikharAI on a Mac, Windows or Ubuntu, get the free model, and use suggestions, the grammar check, coding prompts, meanings and replies to chats and emails. What works in the Windows and Ubuntu beta, and what to do when something doesn't.">
   <link rel="canonical" href="https://pareshprajapati.netlify.app/nikharai/guide.html">
   <meta name="author" content="Paresh Prajapati">
-  <meta property="og:title" content="How to install and use NikharAI on your Mac">
-  <meta property="og:description" content="Install NikharAI, allow Accessibility, get the free model, and use suggestions, the grammar check, coding prompts, meanings, replies and questions about screenshots.">
+  <meta property="og:title" content="How to install and use NikharAI on a Mac, Windows or Ubuntu">
+  <meta property="og:description" content="Install NikharAI, get the free model, and use suggestions, the grammar check, coding prompts, meanings and replies on a Mac, Windows or Ubuntu.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://pareshprajapati.netlify.app/nikharai/guide.html">
   <meta property="og:site_name" content="NikharAI">
@@ -46,7 +46,12 @@
     <div class="wrap">
       <p class="kicker">Guide</p>
       <h1>Install and use NikharAI</h1>
-      <p class="lede">Everything from the first install to the last shortcut: what each feature does, how to set it up the way you like, and what to do when something doesn't work.</p>
+      <p class="lede">Everything from the first install to the last shortcut: what each feature does, how to set it up the way you like, and what to do when something doesn't work. Pick your system:</p>
+      <ul class="systems" aria-label="Install on your system" data-systems>
+        <li data-system="mac"><a href="#install-mac"><strong>Mac</strong> macOS 14 or later</a></li>
+        <li data-system="windows"><a href="#install-windows"><strong>Windows</strong> 10 and 11 · beta</a></li>
+        <li data-system="ubuntu"><a href="#install-ubuntu"><strong>Ubuntu</strong> 22.04 or later · beta</a></li>
+      </ul>
     </div>
   </div>
 
@@ -55,9 +60,23 @@
       <p>On this page</p>
       <ol>
         <li><a href="#requirements">Requirements</a></li>
-        <li><a href="#install">Install</a></li>
-        <li><a href="#first-launch">First launch</a></li>
-        <li><a href="#accessibility">Accessibility</a></li>
+        <li><a href="#install">Install</a>
+          <ol data-systems>
+            <li data-system="mac"><a href="#install-mac">Mac</a></li>
+            <li data-system="windows"><a href="#install-windows">Windows</a></li>
+            <li data-system="ubuntu"><a href="#install-ubuntu">Ubuntu</a></li>
+          </ol>
+        </li>
+        <li><a href="#windows-ubuntu">Windows and Ubuntu</a>
+          <ol>
+            <li><a href="#desktop-setup">First start</a></li>
+            <li><a href="#desktop-card">Using the card</a></li>
+            <li><a href="#ubuntu-wayland">Ubuntu: Wayland</a></li>
+            <li><a href="#desktop-differences">What differs from the Mac</a></li>
+          </ol>
+        </li>
+        <li><a href="#first-launch">First launch on a Mac</a></li>
+        <li><a href="#accessibility">Accessibility (Mac)</a></li>
         <li><a href="#using">Using NikharAI</a>
           <ol>
             <li><a href="#suggestions">Suggestions &amp; grammar</a></li>
@@ -84,43 +103,179 @@
     <main id="main" class="prose">
       <section id="requirements">
         <h2>Requirements</h2>
-        <ul>
-          <li>A Mac with Apple silicon (M1 or later).</li>
-          <li>macOS 14 Sonoma or later.</li>
-          <li>8 GB of memory. The optional larger models need 16 GB.</li>
-          <li>About 3 GB of free disk space for the model, downloaded once.</li>
-        </ul>
-        <p>No account, no API key and no subscription. After the model is on your Mac, NikharAI works without the internet.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col"><span class="visually-hidden">What you need</span></th><th scope="col">Mac</th><th scope="col">Windows and Ubuntu (beta)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">System</th><td>macOS 14 Sonoma or later</td><td>Windows 10 or 11, or Ubuntu 22.04 or later</td></tr>
+              <tr><th scope="row">Processor</th><td>Apple silicon (M1 or later)</td><td>64-bit Intel or AMD (x86_64)</td></tr>
+              <tr><th scope="row">Memory</th><td>8 GB; the optional larger models need 16 GB</td><td>8 GB; 4 GB with the smallest model; 16 GB for the larger one</td></tr>
+              <tr><th scope="row">Free disk space</th><td>About 3 GB for the model</td><td>About 3.5 GB for the model, or 1.5 GB for the smallest one</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>No account, no API key and no subscription. After the model is on your computer, NikharAI works without the internet.</p>
       </section>
 
       <section id="install">
         <h2>Install</h2>
+        <div data-systems>
+        <div data-system="mac">
+        <h3 id="install-mac">On a Mac</h3>
         <ol class="howto">
           <li>
-            <h3>Download NikharAI</h3>
-            <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download NikharAI.dmg</a></p>
+            <h4>Download NikharAI</h4>
+            <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-file="mac">Download NikharAI.dmg</a></p>
             <p>Version 0.11.2 · 14 MB. Your browser saves it to Downloads.</p>
             <p class="tip">Want to check the download? Save <a href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg.sha256">NikharAI.dmg.sha256</a> to Downloads too, then run <code>cd ~/Downloads &amp;&amp; shasum -a 256 -c NikharAI.dmg.sha256</code> in Terminal: it should say <em>OK</em>.</p>
-            <p class="platform-note" data-platform-note hidden></p>
           </li>
           <li>
-            <h3>Move it to Applications</h3>
+            <h4>Move it to Applications</h4>
             <p>Open <strong>NikharAI.dmg</strong> and drag <strong>NikharAI</strong> onto the <strong>Applications</strong> folder next to it. Then eject the disk image.</p>
           </li>
           <li>
-            <h3>Open it, and allow it once</h3>
+            <h4>Open it, and allow it once</h4>
             <p>Open NikharAI from Applications. Because it is free and not notarized by Apple, macOS first says it can't check the app: click <strong>Done</strong>. Then open <strong>System Settings › Privacy &amp; Security</strong>, scroll down to the message about NikharAI, click <strong>Open Anyway</strong> and confirm with your password or Touch ID.</p>
             <p class="tip">You do this once for each version you download. NikharAI's model server only talks to your own Mac; see <a href="#privacy">Privacy</a>.</p>
           </li>
           <li>
-            <h3>Finish setup</h3>
-            <p>NikharAI appears in the menu bar as a wand and opens its setup window. Carry on with <a href="#first-launch">First launch</a>.</p>
+            <h4>Finish setup</h4>
+            <p>NikharAI appears in the menu bar as a wand and opens its setup window. Carry on with <a href="#first-launch">First launch on a Mac</a>.</p>
           </li>
         </ol>
+        </div>
+
+        <div data-system="windows">
+        <h3 id="install-windows">On Windows <span class="badge">Beta</span></h3>
+        <ol class="howto">
+          <li>
+            <h4>Download NikharAI</h4>
+            <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.1.0/NikharAI-Setup.exe" data-file="windows">Download NikharAI-Setup.exe</a></p>
+            <p>Version 0.1.0, for 64-bit Windows 10 and 11. If your browser holds the file back because few people have downloaded it yet, choose to keep it.</p>
+          </li>
+          <li>
+            <h4>Open it, and allow it once</h4>
+            <p>Open <strong>NikharAI-Setup.exe</strong>. Windows may show a blue window: <em>Windows protected your PC</em>. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+            <p class="tip">Windows shows this because the installer isn't signed. A signing certificate costs money every year, and NikharAI is free. Only allow a file you downloaded from this page.</p>
+          </li>
+          <li>
+            <h4>Follow the installer</h4>
+            <p>It installs NikharAI only for you, so it doesn't need administrator rights. NikharAI's windows use Microsoft WebView2, which most PCs already have. If yours doesn't, the installer gets it from Microsoft.</p>
+          </li>
+          <li>
+            <h4>Get the model</h4>
+            <p>Open NikharAI. Its settings window opens, and its icon appears near the clock (perhaps behind the <strong>^</strong> arrow). Carry on with <a href="#desktop-setup">First start</a>.</p>
+          </li>
+        </ol>
+        </div>
+
+        <div data-system="ubuntu">
+        <h3 id="install-ubuntu">On Ubuntu <span class="badge">Beta</span></h3>
+        <ol class="howto">
+          <li>
+            <h4>Download NikharAI</h4>
+            <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.1.0/NikharAI_amd64.deb" data-file="ubuntu">Download NikharAI_amd64.deb</a></p>
+            <p>Version 0.1.0, for 64-bit Ubuntu 22.04 or later. Your browser saves it to Downloads.</p>
+          </li>
+          <li>
+            <h4>Install it</h4>
+            <p>Open a terminal and run these two lines. Ubuntu asks for your password, and adds the few system packages NikharAI needs.</p>
+<pre class="code"><code>cd ~/Downloads
+sudo apt install ./NikharAI_amd64.deb</code></pre>
+            <p>Keep the <code>./</code>: it tells Ubuntu to use the file you downloaded.</p>
+          </li>
+          <li>
+            <h4>Get the model</h4>
+            <p>Open <strong>NikharAI</strong> from your apps. Its settings window opens, and its icon appears in the top bar. Carry on with <a href="#desktop-setup">First start</a>.</p>
+          </li>
+        </ol>
+        </div>
+        </div>
+        <p class="platform-note" data-platform-note hidden></p>
+      </section>
+
+      <section id="windows-ubuntu">
+        <h2>Windows and Ubuntu <span class="badge">Beta</span></h2>
+        <p>This is the first version for Windows and Ubuntu. It has NikharAI's main features and the same free model. It does less than the Mac app, and it is slower than on a Mac with Apple silicon. Most of this guide shows the Mac app; this part tells you what is different.</p>
+
+        <h3 id="desktop-setup">First start</h3>
+        <p>NikharAI's settings window has everything on one page:</p>
+        <ol>
+          <li><strong>The model.</strong> Click <strong>Download</strong> next to the highlighted one. That is Gemma 4 E2B (2.8 GB), or Gemma 3 1B (0.8 GB) if your computer has less than 8 GB of memory. It is downloaded once, from Hugging Face. If the download stops, click Download again: it goes on from where it was.</li>
+          <li><strong>The shortcut.</strong> It is <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span>. You can choose another one here. On Ubuntu you may see a button, <strong>Add the shortcut</strong>: click it once. <a href="#ubuntu-wayland">Why?</a></li>
+          <li><strong>Try it.</strong> Select the example text in the window and press the shortcut.</li>
+        </ol>
+        <p>Below that are your choices:</p>
+        <dl class="settings">
+          <dt>Meanings and answers in</dt>
+          <dd>English only, or English plus one of 16 languages. You can also change it on the card's Meaning tab.</dd>
+          <dt>Open NikharAI when I sign in</dt>
+          <dd>On from the first start, so the shortcut is always ready. Turn it off if you'd rather open NikharAI yourself.</dd>
+          <dt>Use the graphics card when there is a good one</dt>
+          <dd>NikharAI runs on the processor. If it finds a suitable graphics card, it uses that instead. This hasn't been tested on real graphics cards yet: turn it off if answers look wrong.</dd>
+          <dt>Look for a new version once a day</dt>
+          <dd>Reads the newest version number from GitHub. Nothing about you or your text is sent.</dd>
+          <dt>Words to keep exactly as you spell them</dt>
+          <dd>A text file for product names, table names and your team's own terms, one per line.</dd>
+        </dl>
+        <p>Closing the window doesn't quit NikharAI: it stays ready near the clock (Windows) or in the top bar (Ubuntu). To open the settings again, click its icon, then <em>Settings and model…</em> if a menu opens. Opening NikharAI from your apps a second time works too. <em>Quit NikharAI</em> is in the icon's menu.</p>
+
+        <h3 id="desktop-card">Using the card</h3>
+        <ol>
+          <li><strong>Select text</strong> in any app, up to 6,000 characters.</li>
+          <li><strong>Press <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span>.</strong> The card opens on <strong>Ask</strong>.</li>
+          <li><strong>Pick what you need.</strong> The first answer takes longest, because the model has to load.</li>
+        </ol>
+        <div class="figs">
+          <!-- Screenshots: assets/card-windows.png and assets/card-ubuntu.png, also on the home page. -->
+          <figure><img src="assets/card-windows.png" width="480" loading="lazy" alt="NikharAI's card on Windows, with the selected text on top and buttons for Rephrase, Meaning, Reply and Coding prompt."><figcaption>The card on Windows.</figcaption></figure>
+          <figure><img src="assets/card-ubuntu.png" width="480" loading="lazy" alt="NikharAI's card on Ubuntu, with the selected text on top and buttons for Rephrase, Meaning, Reply and Coding prompt."><figcaption>The card on Ubuntu.</figcaption></figure>
+        </div>
+        <ul>
+          <li><strong>Ask</strong>: type any request about the text and press <kbd>Enter</kbd>. Follow-ups build on the last answer.</li>
+          <li><strong>Rephrase</strong>: checks your English and gives three versions, with the fixes marked. <kbd>Tab</kbd> applies the recommended one.</li>
+          <li><strong>Meaning</strong> (<strong>Summary</strong> for 80 words or more): simple English, and the same in your language.</li>
+          <li><strong>Reply</strong>: say what you want to answer, in any of your languages, and pick a tone. Select everything the reply should know about, then <strong>Copy</strong> the draft into your message box.</li>
+          <li><strong>Coding prompt</strong>: your rough message as a clear one for a coding agent.</li>
+        </ul>
+        <p><strong>Replace</strong> puts the new text where your old text was. On Ubuntu's Wayland desktop the button says <em>Copy and close, then press Ctrl+V</em>, and that is what you do. In a terminal, use <strong>Copy</strong> and paste it yourself.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Keys</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td><span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span></td><td>Open the card for the selected text; press it again to close the card. Also Ctrl+Alt+N, Ctrl+Alt+Space, Ctrl+Shift+Space or Ctrl+Shift+E.</td></tr>
+              <tr><td><kbd>Tab</kbd></td><td>Open the suggested feature; on Rephrase, apply the recommended version</td></tr>
+              <tr><td><kbd>Enter</kbd></td><td>Send what you typed; on Reply with an empty box, let NikharAI decide what to say</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Close the card</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If you haven't used the card yet, a click elsewhere closes it. Once you have, it stays open until you close it. Drag its top edge to move it. If nothing is selected, the card shows the text on your clipboard, to copy from.</p>
+
+        <h3 id="ubuntu-wayland">Ubuntu: Wayland and Xorg</h3>
+        <p>Ubuntu has two kinds of desktop session. <strong>Wayland</strong> is the usual one. It doesn't let an app press keys in another app or listen for a shortcut everywhere. That keeps you safe, and it changes two things:</p>
+        <ul>
+          <li><strong>The shortcut is Ubuntu's.</strong> Click <strong>Add the shortcut</strong> once in NikharAI's settings. NikharAI adds itself to Ubuntu's own custom shortcuts and leaves yours alone.</li>
+          <li><strong>You paste.</strong> NikharAI copies the new text and closes. Your old text is still selected, so press <span class="keys"><kbd>Ctrl</kbd><kbd>V</kbd></span> to replace it.</li>
+        </ul>
+        <p>On <strong>Xorg</strong>, NikharAI works as on Windows: no extra button, and Replace does the pasting. If your Ubuntu offers <em>Ubuntu on Xorg</em>, you can choose it with the gear on the sign-in screen. Newer versions only have Wayland.</p>
+
+        <h3 id="desktop-differences">What differs from the Mac</h3>
+        <p>These are only in the Mac app for now:</p>
+        <ul>
+          <li>The card or button that appears by itself when you select text. On Windows and Ubuntu you press the shortcut.</li>
+          <li><a href="#images">Questions about images</a> and parts of the screen.</li>
+          <li>Reading the chat around a short selection, and <strong>Insert</strong>, which puts a reply in the message box.</li>
+          <li><em>Did you mean …?</em> for a misspelled word.</li>
+          <li>The <a href="#launcher">launcher</a>, recent rewrites and usage statistics.</li>
+          <li>Using Ollama's models, your own GGUF file, or Qwen 3 4B.</li>
+          <li>Turning NikharAI off for one app, and choosing when the model is unloaded. On Windows and Ubuntu it is always after 10 idle minutes.</li>
+        </ul>
+        <p>Also in this guide for Windows and Ubuntu: <a href="#desktop-files">where files live</a>, <a href="#desktop-update">updating</a>, <a href="#desktop-troubleshooting">troubleshooting</a> and <a href="#desktop-uninstall">uninstalling</a>.</p>
       </section>
 
       <section id="first-launch">
-        <h2>First launch</h2>
+        <h2>First launch on a Mac</h2>
         <p>The setup window walks you through four short steps:</p>
         <ol>
           <li><strong>Allow Accessibility</strong>, so NikharAI can read the text you select and put the result back. See <a href="#accessibility">below</a>.</li>
@@ -133,7 +288,7 @@
       </section>
 
       <section id="accessibility">
-        <h2>Allow Accessibility</h2>
+        <h2>Allow Accessibility on a Mac</h2>
         <p>macOS asks you to allow apps that read and change text in other apps. NikharAI uses it to read the text you select and the window's title (and, for Reply, the conversation around it), to put text back, and to catch <kbd>Tab</kbd> and <kbd>esc</kbd> while its card is open. It notices clicks, key presses and scrolling only to know when to show or hide its button. Nothing of it is stored or sent.</p>
         <ol>
           <li>Open <strong>System Settings › Privacy &amp; Security › Accessibility</strong>, or choose <em>Allow Accessibility…</em> in NikharAI's menu.</li>
@@ -146,6 +301,7 @@
       <section id="using">
         <h2>Using NikharAI</h2>
         <p>You write in English, Hindi or Gujarati, in their own scripts or in Latin letters, or any mix. Rewrites come out in English; meanings can be shown in 17 languages.</p>
+        <p class="tip">This part shows the Mac app. On Windows and Ubuntu, press <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span> to open the card. Its Rephrase, Ask, Reply, Meaning and Coding prompt work the same way, except for <a href="#desktop-differences">these differences</a>.</p>
 
         <h3 id="suggestions">Suggestions and the grammar check</h3>
         <p>Select a sentence or more in any app. After a moment a small card appears beside it, without taking the keyboard from your app. It opens on <strong>Ask</strong>, with NikharAI's features as buttons: <strong>Rephrase</strong>, <strong>Meaning</strong> (<strong>Summary</strong> for long text), <strong>Reply</strong> and <strong>Coding prompt</strong>. Nothing runs until you click one or ask something.</p>
@@ -188,7 +344,7 @@
         <figure><img src="assets/suggestions-reply.png" width="460" height="339" loading="lazy" alt="Reply: a chat asking for API docs, a request typed in Gujarati, and two English drafts with Insert and Copy."><figcaption>A request in Gujarati, then <em>make it more polite</em>.</figcaption></figure>
         <p class="tip">A small model can miss a detail, so read the reply before you send it. A note under it says when a number or name you typed is missing.</p>
 
-        <h3 id="images">Images and screenshots</h3>
+        <h3 id="images">Images and screenshots <span class="badge">Mac</span></h3>
         <p>Ask about anything on your screen: an error in a terminal, a chart, a design, a chat you can't select. The picture is read on your Mac by a free image reader, like your text.</p>
         <ol>
           <li><strong>Turn it on once.</strong> In NikharAI's menu, choose <strong>Ask About Copied Images</strong>. It downloads the image reader (557 MB), which uses about 600 MB more memory while you ask.</li>
@@ -221,11 +377,11 @@
         </div>
         <p>Meaning languages: English plus Hindi, Gujarati, Marathi, Bengali, Punjabi, Tamil, Telugu, Kannada, Malayalam, Urdu, Spanish, French, German, Arabic, Chinese or Japanese.</p>
 
-        <h3 id="launcher">Launcher</h3>
+        <h3 id="launcher">Launcher <span class="badge">Mac</span></h3>
         <p>Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd> to open a Spotlight-style window. It starts with your selection when an app shares it; otherwise type or paste. Pick a feature with <kbd>⌘</kbd><kbd>1</kbd> Coding prompt, <kbd>⌘</kbd><kbd>2</kbd> Meaning or <kbd>⌘</kbd><kbd>3</kbd> Rephrase, then <kbd>⌘</kbd><kbd>↩</kbd> copies the result.</p>
         <figure><img src="assets/launcher.png" width="640" height="470" loading="lazy" alt="The NikharAI launcher with buttons for each feature."><figcaption>The launcher.</figcaption></figure>
 
-        <h3 id="no-admin">Without admin rights</h3>
+        <h3 id="no-admin">Without admin rights <span class="badge">Mac</span></h3>
         <p>If you can't allow Accessibility, NikharAI works on the clipboard:</p>
         <ol>
           <li>Copy your text with <kbd>⌘</kbd><kbd>C</kbd>.</li>
@@ -235,7 +391,8 @@
       </section>
 
       <section id="shortcuts">
-        <h2>Shortcuts</h2>
+        <h2>Shortcuts on a Mac</h2>
+        <p>For Windows and Ubuntu, see <a href="#desktop-card">Using the card</a>.</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">Keys</th><th scope="col">What it does</th></tr></thead>
@@ -255,8 +412,8 @@
       </section>
 
       <section id="settings">
-        <h2>Settings</h2>
-        <p>Everything is in the menu bar: click the wand icon.</p>
+        <h2>Settings on a Mac</h2>
+        <p>Everything is in the menu bar: click the wand icon. For Windows and Ubuntu, see <a href="#desktop-setup">First start</a>.</p>
         <dl class="settings">
           <dt>When Text Is Selected</dt>
           <dd><em>Suggest Rephrasings</em> (the card, the default), <em>Show the Wand Button</em> (a small button you click to open the panel), or <em>Do Nothing</em> (use the shortcut or launcher). <em>Explain Selected Words</em> turns word meanings on or off.</dd>
@@ -283,22 +440,22 @@
 
       <section id="models">
         <h2>Models</h2>
-        <p>All models are free and open-weight, run by llama.cpp on your Mac's GPU. Choose one in the menu: <em>Choose Model</em>.</p>
+        <p>All models are free and open-weight. llama.cpp runs them on your own computer: on the Mac's graphics chip, or on the processor (or a good graphics card) on Windows and Ubuntu. On a Mac, choose one in the menu: <em>Choose Model</em>. On Windows and Ubuntu, choose one in NikharAI's settings.</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">Model</th><th scope="col">Download</th><th scope="col">Memory in use</th><th scope="col">Best for</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><strong>Gemma 4 E2B</strong> (recommended)</th><td>2.8 GB</td><td>~3.6 GB</td><td>Most Macs; good with Hindi and Gujarati</td></tr>
-              <tr><th scope="row">Gemma 4 E4B</th><td>4.6 GB</td><td>~5.6 GB</td><td>Better quality on 16 GB Macs</td></tr>
-              <tr><th scope="row">Qwen 3 4B</th><td>2.5 GB</td><td>~3.3 GB</td><td>An alternative to compare</td></tr>
-              <tr><th scope="row">Gemma 3 1B</th><td>0.8 GB</td><td>~1.3 GB</td><td>Macs short on memory; weaker with Gujarati</td></tr>
+              <tr><th scope="row"><strong>Gemma 4 E2B</strong> (recommended)</th><td>2.8 GB</td><td>~3.6 GB</td><td>Most computers; good with Hindi and Gujarati</td></tr>
+              <tr><th scope="row">Gemma 4 E4B</th><td>4.6 GB</td><td>~5.6 GB</td><td>Better quality, slower; 16 GB of memory</td></tr>
+              <tr><th scope="row">Qwen 3 4B <span class="badge">Mac</span></th><td>2.5 GB</td><td>~3.3 GB</td><td>An alternative to compare</td></tr>
+              <tr><th scope="row">Gemma 3 1B</th><td>0.8 GB</td><td>~1.3 GB</td><td>Computers short on memory; weaker, above all with Gujarati</td></tr>
             </tbody>
           </table>
         </div>
         <ul>
-          <li><strong>Already use Ollama?</strong> Any chat model you pulled appears under <em>Already on this Mac</em> and runs from Ollama's own file, with no second download.</li>
-          <li><strong>Choose a GGUF File…</strong> runs any GGUF model on your disk.</li>
-          <li>A new model is tried once before NikharAI switches to it; if it doesn't run, your current model stays.</li>
+          <li><strong>Already use Ollama on a Mac?</strong> Any chat model you pulled appears under <em>Already on this Mac</em> and runs from Ollama's own file, with no second download.</li>
+          <li><strong>Choose a GGUF File…</strong> in the Mac app's menu runs any GGUF model on your disk.</li>
+          <li>On a Mac, a new model is tried once before NikharAI switches to it; if it doesn't run, your current model stays.</li>
           <li>Gemma 4 and Qwen 3 are under the Apache License 2.0. Gemma 3 1B is under Google's <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a> and <a href="https://ai.google.dev/gemma/prohibited_use_policy">Prohibited Use Policy</a>, which apply to you if you choose it.</li>
         </ul>
         <p class="tip">Accuracy is measured with the recommended model. Others may add details you didn't ask for.</p>
@@ -306,6 +463,7 @@
 
       <section id="apps">
         <h2>Apps it works in</h2>
+        <h3>On a Mac</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">App</th><th scope="col">How text is read and written</th></tr></thead>
@@ -319,37 +477,71 @@
           </table>
         </div>
         <p>Tested in Chrome, Brave, Safari, TextEdit, Microsoft Teams and Terminal; other apps work where they show your selection to macOS, or through the clipboard. Where NikharAI borrows the clipboard (to copy a selection an app hides, or to paste), it puts yours back afterwards; clipboard history apps may still see that moment.</p>
+        <h3>On Windows and Ubuntu</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">System</th><th scope="col">How text is read</th><th scope="col">How it is put back</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Windows</th><td>Read directly where the app shares its selection; otherwise copied, and your clipboard is put back</td><td>Pasted for you, and your clipboard is put back</td></tr>
+              <tr><th scope="row">Ubuntu on Xorg</th><td>Read directly</td><td>Pasted for you, and your clipboard's text is put back</td></tr>
+              <tr><th scope="row">Ubuntu on Wayland</th><td>Read directly</td><td>Copied; you press <span class="keys"><kbd>Ctrl</kbd><kbd>V</kbd></span></td></tr>
+              <tr><th scope="row">Terminals</th><td>As above</td><td>You copy the result and paste it</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="privacy">
         <h2>Privacy and where files live</h2>
         <ul>
-          <li>Your text goes only to the model server on <code>127.0.0.1</code>, inside your Mac.</li>
-          <li>The only downloads are the model you choose and, if you turn on asking about images, the image reader.</li>
-          <li>The model server answers only NikharAI: it gets a new secret key each time NikharAI opens, so web pages and other people's accounts on the Mac can't use it or see what it was sent.</li>
-          <li>There is no account and no database. Settings are stored by macOS; the glossary and downloaded models are in <code>~/Library/Application Support/NikharAI/</code>.</li>
+          <li>Your text goes only to the model server on <code>127.0.0.1</code>, inside your computer.</li>
+          <li>The only downloads are the models you choose and, if you turn on asking about images on a Mac, the image reader. Once a day NikharAI also reads the newest version number from GitHub; you can turn that off.</li>
+          <li>The model server answers only NikharAI: it gets a new secret key each time NikharAI opens, so web pages and other people's accounts on the computer can't use it or see what it was sent.</li>
+          <li>There is no account and no database.</li>
+        </ul>
+        <h3>On a Mac</h3>
+        <ul>
+          <li>Settings are stored by macOS; the glossary and downloaded models are in <code>~/Library/Application Support/NikharAI/</code>.</li>
           <li>Recent rewrites live in memory and are gone when you quit.</li>
           <li>Usage statistics are counts on your Mac (per day, feature and action), never your text.</li>
           <li>The diagnostics log, in <code>~/Library/Logs/NikharAI/</code>, never contains your text.</li>
           <li>Password fields are never read.</li>
         </ul>
+        <h3 id="desktop-files">On Windows and Ubuntu</h3>
+        <ul>
+          <li><strong>Windows:</strong> settings and your word list are in <code>%APPDATA%\com.nikharai.desktop</code>. The models and the log (<code>server.log</code>) are in <code>%LOCALAPPDATA%\com.nikharai.desktop</code>.</li>
+          <li><strong>Ubuntu:</strong> settings and your word list are in <code>~/.config/com.nikharai.desktop</code>. The models and the log are in <code>~/.local/share/com.nikharai.desktop</code>.</li>
+          <li>The text you select and the answers are kept only while the card is open, in memory, never on disk.</li>
+          <li>The log is the model server's own. It holds technical details, not your text.</li>
+          <li>On Windows, password fields are never read. On Ubuntu, NikharAI can't tell a password field from other text. Most apps don't share a selected password, but <strong>Chrome does</strong>: if you select one there and press the shortcut, the card shows it. It stays on your computer, but don't do it where others can see your screen.</li>
+        </ul>
       </section>
 
       <section id="update">
         <h2>Updating</h2>
+        <h3>On a Mac</h3>
         <p>From 0.11.1, NikharAI looks once a day for a newer version and shows a notification when one is out, plus <strong>Update Available</strong> at the top of its menu. Click either to come back here. It only reads the newest version number from GitHub; nothing about you or your text is sent. Turn it off with <strong>Check for Updates Daily</strong> in the menu, or check yourself with <strong>Check for Updates Now</strong>.</p>
         <ol>
           <li>Quit NikharAI from its menu.</li>
-          <li><a href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-download>Download the newest NikharAI.dmg</a> and drag NikharAI onto Applications, replacing the old one.</li>
+          <li><a href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg">Download the newest NikharAI.dmg</a> and drag NikharAI onto Applications, replacing the old one.</li>
           <li>Open it and allow it once more (System Settings › Privacy &amp; Security › <em>Open Anyway</em>).</li>
           <li>From 0.11.2 to any later version, Accessibility stays on: every release is signed with the same certificate, so macOS knows it's the same app. Updating from 0.11.1 or earlier, turn NikharAI on once more in System Settings › Privacy &amp; Security › Accessibility; if it's already listed, remove it with <strong>–</strong> and add it back.</li>
         </ol>
-        <p class="tip"><strong>Using a version before 0.11.0? Update now.</strong> In those versions, a web page open in your browser could read NikharAI's model server, including your last text. 0.11.0 and later give the server a secret key, so only NikharAI can use it.</p>
+        <p class="tip"><strong>Using a Mac version before 0.11.0? Update now.</strong> In those versions, a web page open in your browser could read NikharAI's model server, including your last text. 0.11.0 and later give the server a secret key, so only NikharAI can use it.</p>
         <p>Your settings, glossary and model stay as they were.</p>
+        <h3 id="desktop-update">On Windows and Ubuntu</h3>
+        <p>NikharAI looks once a day for a newer version. When there is one, its settings window says so and the button <strong>Get it</strong> opens this website. No notification pops up.</p>
+        <ol>
+          <li>Quit NikharAI from its icon's menu.</li>
+          <li>Delete the old installer from Downloads, so the new one keeps its name, and download the new one from <a href="index.html#start">the home page</a>.</li>
+          <li>Install it over the old one, in the same way as <a href="#install">the first time</a>, and open NikharAI.</li>
+        </ol>
+        <p>Your settings, word list and model stay as they were.</p>
       </section>
 
       <section id="troubleshooting">
         <h2>Troubleshooting</h2>
+        <h3>On a Mac</h3>
         <details>
           <summary>Nothing appears when I select text</summary>
           <p>Check that NikharAI is on in System Settings › Privacy &amp; Security › Accessibility. In the menu, check <em>When Text Is Selected</em> isn't set to <em>Do Nothing</em>, and that NikharAI isn't turned off for this app. Very short selections (a letter or two) are ignored.</p>
@@ -382,15 +574,68 @@
           <summary>Still stuck?</summary>
           <p>Open the menu › <em>Show Diagnostics Log</em>. It records what NikharAI did (in which app, when, and sizes), never your text. Glance over it before you share it when you ask for help.</p>
         </details>
+
+        <h3 id="desktop-troubleshooting">On Windows and Ubuntu</h3>
+        <details>
+          <summary>Windows says it protected my PC</summary>
+          <p>The installer isn't signed, so Windows warns you. If you downloaded it from this website, click <em>More info</em>, then <em>Run anyway</em>. If Windows blocks it with no such button (Smart App Control on some Windows 11 PCs does this), NikharAI can't be installed on that PC for now.</p>
+        </details>
+        <details>
+          <summary>The shortcut does nothing</summary>
+          <p>First check that NikharAI is running: open it from your apps. If its settings say that another app already uses the shortcut, choose another one there.</p>
+          <p>On Ubuntu's Wayland desktop, click <em>Add the shortcut</em> in the settings. If Ubuntu doesn't take it, add it yourself in Ubuntu's Settings › Keyboard › Custom Shortcuts, with the command <code>nikharai --card</code>.</p>
+          <p>If the settings window opens instead of the card, the model isn't downloaded yet.</p>
+        </details>
+        <details>
+          <summary>I can't find NikharAI's icon</summary>
+          <p>On Windows, click the <strong>^</strong> arrow near the clock; you can drag the icon out of there. On Ubuntu the icon needs the AppIndicators extension, which Ubuntu's own desktop has turned on. NikharAI works without the icon too: open it from your apps to see its settings, and use the shortcut as usual.</p>
+        </details>
+        <details>
+          <summary>It says there isn't enough free memory</summary>
+          <p>Close other apps and try again. If it keeps happening, open NikharAI's settings and download <strong>Gemma 3 1B</strong>. It needs much less memory, but its answers are weaker, above all in Gujarati.</p>
+        </details>
+        <details>
+          <summary>Answers are slow</summary>
+          <p>Without a suitable graphics card, the processor does all the work, so an older or smaller computer takes longer. The first answer is the slowest, because the model has to load; it is unloaded again after 10 idle minutes. Select less text, close other heavy apps, or try Gemma 3 1B, the smallest and fastest model.</p>
+          <p>If answers look wrong rather than slow, turn off <em>Use the graphics card when there is a good one</em>.</p>
+        </details>
+        <details>
+          <summary>My text wasn't replaced</summary>
+          <p>On Ubuntu's Wayland desktop, NikharAI only copies: press <span class="keys"><kbd>Ctrl</kbd><kbd>V</kbd></span>. On Windows, a program that runs as administrator doesn't accept text from normal apps. There, and in terminals, use <strong>Copy</strong> and paste it yourself.</p>
+        </details>
+        <details>
+          <summary>The card shows other text than I selected</summary>
+          <p>If it says <em>From your clipboard</em>, the app didn't share your selection. Copy the text with <span class="keys"><kbd>Ctrl</kbd><kbd>C</kbd></span>, then press the shortcut again.</p>
+        </details>
+        <details>
+          <summary>Where is the log?</summary>
+          <p>On Windows, press <span class="keys"><kbd>Win</kbd><kbd>R</kbd></span>, enter <code>%LOCALAPPDATA%\com.nikharai.desktop</code> and open <code>server.log</code>. On Ubuntu it is <code>~/.local/share/com.nikharai.desktop/server.log</code>. It is about the model only and starts again each time the model loads. Glance over it before you share it when you ask for help.</p>
+        </details>
       </section>
 
       <section id="uninstall">
         <h2>Uninstall</h2>
+        <h3>On a Mac</h3>
         <p>Turn off <em>Open at Login</em> in the menu and quit NikharAI. Drag NikharAI from Applications to the Bin. To remove its settings, model and logs too, run this in Terminal:</p>
 <pre class="code"><code>rm -rf ~/Library/Application\ Support/NikharAI ~/Library/Logs/NikharAI ~/Library/Caches/com.nikharai.app
 defaults delete com.nikharai.app
 tccutil reset Accessibility com.nikharai.app</code></pre>
         <p>This also removes models NikharAI downloaded. Models that belong to Ollama stay where they are.</p>
+        <h3 id="desktop-uninstall">On Windows</h3>
+        <ol>
+          <li>In NikharAI's settings, turn off <em>Open NikharAI when I sign in</em>. Then choose <em>Quit NikharAI</em> in its icon's menu.</li>
+          <li>Open Windows Settings › Apps › Installed apps (<em>Apps &amp; features</em> on Windows 10), find NikharAI and choose <strong>Uninstall</strong>.</li>
+          <li>To remove the model and your settings too, press <span class="keys"><kbd>Win</kbd><kbd>R</kbd></span>, enter <code>%LOCALAPPDATA%</code> and delete the folder <code>com.nikharai.desktop</code>. Do the same in <code>%APPDATA%</code>.</li>
+        </ol>
+        <h3 id="uninstall-ubuntu">On Ubuntu</h3>
+        <ol>
+          <li>In NikharAI's settings, turn off <em>Open NikharAI when I sign in</em>.</li>
+          <li>Run this in a terminal. The first line takes the shortcut out of Ubuntu's settings, if you added it there.</li>
+        </ol>
+<pre class="code"><code>nikharai --remove-shortcut
+sudo apt remove nikhar-ai</code></pre>
+        <p>To remove the model and your settings too:</p>
+<pre class="code"><code>rm -rf ~/.config/com.nikharai.desktop ~/.local/share/com.nikharai.desktop</code></pre>
       </section>
     </main>
   </div>
@@ -399,7 +644,7 @@ tccutil reset Accessibility com.nikharai.app</code></pre>
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="24" height="24"><span>NikharAI</span></a>
-        <p><span lang="hi">निखार</span> means polish: your words, made clear. Free and private, on your Mac.</p>
+        <p><span lang="hi">निखार</span> means polish: your words, made clear. Free and private, on your own computer.</p>
         <p class="made-by">Designed and built by <a href="https://pareshprajapati.netlify.app/">Paresh Prajapati</a>.</p>
       </div>
       <nav aria-label="Product">
@@ -413,6 +658,7 @@ tccutil reset Accessibility com.nikharai.app</code></pre>
         <h2>Guide</h2>
         <a href="#install">Install</a>
         <a href="#using">Using NikharAI</a>
+        <a href="#windows-ubuntu">Windows and Ubuntu</a>
         <a href="#shortcuts">Shortcuts</a>
         <a href="#troubleshooting">Troubleshooting</a>
       </nav>

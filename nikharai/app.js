@@ -115,23 +115,48 @@ if (tocLinks.length && "IntersectionObserver" in window) {
   targets.forEach((target) => observer.observe(target));
 }
 
-// Download buttons. NikharAI is a Mac app (Apple silicon, macOS 14 or later). On another system the buttons
-// still work, but a note beside them says so, instead of leaving people with a file they can't open.
+// Downloads for macOS, Windows and Ubuntu. The page lists all three; this puts the visitor's own system first and
+// points the general Download buttons at it. The addresses are read from the page, so they are written only there.
 (() => {
+  const names = { mac: "Mac", windows: "Windows (beta)", ubuntu: "Ubuntu (beta)" };
   const ua = navigator.userAgent;
   const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-  const iPad = /mac/i.test(platform) && navigator.maxTouchPoints > 1; // iPadOS says it is a Mac
-  if (/mac/i.test(platform) && !iPad && !/iPhone|iPad|iPod/.test(ua)) return; // "MacIntel" or "macOS"
-  const system = /iPhone|iPad|iPod/.test(ua) || iPad ? "an iPhone or iPad"
-    : /android/i.test(ua) ? "Android"
-    : /win/i.test(platform) ? "Windows"
-    : /linux|x11|cros/i.test(platform) ? "Linux"
-    : "this device";
-  document.querySelectorAll("[data-platform-note]").forEach((note) => {
-    note.textContent = `You're on ${system}. NikharAI runs on Macs with Apple silicon (macOS 14 or later): open this page on your Mac to download it. Windows and Ubuntu are planned.`;
-    note.hidden = false;
-  });
+  const isMac = /mac/i.test(platform); // "MacIntel" or "macOS"
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (isMac && navigator.maxTouchPoints > 1); // iPadOS says it is a Mac
+  const isAndroid = /android/i.test(ua + platform);
+  const isChromeOS = /CrOS|Chrome OS/.test(ua + platform);
+  const system = isIOS || isAndroid || isChromeOS ? null
+    : isMac ? "mac"
+    : /win/i.test(platform) ? "windows"
+    : /linux|x11/i.test(platform) ? "ubuntu"
+    : null;
+
+  if (system) {
+    document.querySelectorAll("[data-systems]").forEach((list) => {
+      const own = Array.from(list.children).find((item) => item.dataset.system === system);
+      if (!own) return;
+      list.prepend(own);
+      own.classList.add("own");
+      const label = own.querySelector("[data-own]");
+      if (label) label.hidden = false;
+    });
+    // Moving a section may have moved the place a link points at.
+    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+
+  const file = system && document.querySelector(`[data-file="${system}"]`);
+  const choices = document.getElementById("start") ? "#start" : "index.html#start";
   document.querySelectorAll("[data-download]").forEach((link) => {
-    link.title = "NikharAI.dmg, for Macs with Apple silicon";
+    link.href = file ? file.href : choices;
+    // The header's button is short and says only "Download".
+    if (link.dataset.download === "named") link.textContent = file ? `Download for ${names[system]}` : "See the downloads";
   });
+
+  if (!system) {
+    const where = isIOS ? "You're on an iPhone or iPad. " : isAndroid ? "You're on Android. " : isChromeOS ? "You're on ChromeOS. " : "";
+    document.querySelectorAll("[data-platform-note]").forEach((note) => {
+      note.textContent = `${where}NikharAI runs on Macs, Windows PCs and Ubuntu computers: open this page there to download it.`;
+      note.hidden = false;
+    });
+  }
 })();
