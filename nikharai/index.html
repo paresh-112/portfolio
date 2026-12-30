@@ -136,14 +136,13 @@
     <section class="section" id="demo">
       <div class="wrap">
         <p class="kicker">Try it</p>
-        <h2>Six ways to help, one click each</h2>
+        <h2>Five ways to help, one click each</h2>
         <p class="section-lede">Everything below is real output from NikharAI's free, on-device model, made on a Mac. Pick what you want it to do, and try the tone buttons on Reply.</p>
 
         <div class="demo" data-demo>
           <div class="tabs" role="tablist" aria-label="What NikharAI does">
             <button role="tab" id="tab-prompt" aria-controls="panel-prompt" aria-selected="true">Coding prompt</button>
             <button role="tab" id="tab-rephrase" aria-controls="panel-rephrase" aria-selected="false" tabindex="-1">Rephrase</button>
-            <button role="tab" id="tab-grammar" aria-controls="panel-grammar" aria-selected="false" tabindex="-1">Grammar check</button>
             <button role="tab" id="tab-meaning" aria-controls="panel-meaning" aria-selected="false" tabindex="-1">Meaning</button>
             <button role="tab" id="tab-reply" aria-controls="panel-reply" aria-selected="false" tabindex="-1">Reply <span class="new">New</span></button>
             <button role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1">Screenshot <span class="new">New</span></button>
@@ -168,35 +167,32 @@
             <div class="io">
               <div class="io-in">
                 <p class="io-label">You select</p>
+                <p class="selected"><mark>please check why the save button dont work on the profile page</mark></p>
+                <p class="io-label io-gap">or</p>
+                <p class="selected"><mark>Please add a unit test for the password reset form.</mark></p>
+              </div>
+              <div class="io-out">
+                <p class="io-label">First, Rephrase checks your grammar</p>
+                <p class="fixed"><ins>Please</ins> check why the save button <ins>doesn't</ins> work on the profile page<ins>.</ins></p>
+                <p class="fixes">Fixed: capital letter · grammar · full stop</p>
+                <p class="correct"><span aria-hidden="true">✓</span> Your text is correct</p>
+                <p class="io-hint">capitals, spelling, grammar, full stops and commas; code and file names are never touched</p>
+              </div>
+            </div>
+            <div class="io">
+              <div class="io-in">
+                <p class="io-label">You select</p>
                 <p class="selected"><mark>bhai login page pe galat password dalne pe koi error message nahi dikhta, user confuse ho jata hai. LoginForm.tsx me error dikhana hai, baaki design same rakhna</mark></p>
                 <p class="io-hint">on a Mac the card appears beside it on its own; on Windows and Ubuntu, press <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span></p>
               </div>
               <div class="io-out">
-                <p class="io-label">Three ways to say it</p>
+                <p class="io-label">And it gives you three ways to say it</p>
                 <ol class="versions">
                   <li><span class="tag">Closest</span>On the login page, no error message is displayed when an incorrect password is entered, which confuses the user; show an error in <code>LoginForm.tsx</code> while keeping the rest of the design the same.</li>
                   <li><span class="tag">Shorter</span>Display an error in <code>LoginForm.tsx</code> for incorrect passwords on the login page to avoid user confusion, keeping the design consistent.</li>
                   <li><span class="tag">Clearest</span>Add an error message in <code>LoginForm.tsx</code> for incorrect passwords on the login page to improve user experience, maintaining the existing design.</li>
                 </ol>
                 <p class="io-hint"><kbd>Tab</kbd> opens them · <kbd>Tab</kbd> again applies the recommended one · or pick any</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel" role="tabpanel" id="panel-grammar" aria-labelledby="tab-grammar">
-            <div class="io">
-              <div class="io-in">
-                <p class="io-label">You select</p>
-                <p class="selected"><mark>please check why the save button dont work on the profile page</mark></p>
-                <p class="io-label io-gap">or</p>
-                <p class="selected"><mark>Please add a unit test for the password reset form.</mark></p>
-              </div>
-              <div class="io-out">
-                <p class="io-label">NikharAI checks it</p>
-                <p class="fixed"><ins>Please</ins> check why the save button <ins>doesn't</ins> work on the profile page<ins>.</ins></p>
-                <p class="fixes">Fixed: capital letter · grammar · full stop</p>
-                <p class="correct"><span aria-hidden="true">✓</span> Your text is correct</p>
-                <p class="io-hint">capitals, spelling, grammar, full stops and commas; code and file names are never touched</p>
               </div>
             </div>
           </div>
@@ -315,7 +311,7 @@
 
         <article class="feature">
           <div class="feature-copy">
-            <p class="tagline">Grammar check</p>
+            <p class="tagline">Rephrase, with the grammar check inside</p>
             <h3>It tells you when you are already right</h3>
             <p>Capital letters, spelling, grammar, full stops, commas and question marks are checked when you open Rephrase (one click or <kbd>Tab</kbd>) on a sentence you select. If nothing needs fixing, the card says <em>Your text is correct</em> instead of rewording you for the sake of it. When something is wrong, each fix is underlined and named.</p>
             <a class="more" href="guide.html#suggestions">How suggestions work →</a>
