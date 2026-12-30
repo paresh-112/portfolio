@@ -81,6 +81,22 @@
                 var saved = localStorage.getItem('theme');
                 if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
             } catch (e) { /* storage blocked: follow the system setting */ }
+
+            // The animation files import one another; asking for them all now saves a wait for each. Low priority,
+            // so the page itself comes first, and not at all for people who want less motion or less data.
+            var lean = navigator.connection && navigator.connection.saveData;
+            if (lean || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+            function ahead(rel, href, as) {
+                var link = document.createElement('link');
+                link.rel = rel;
+                link.fetchPriority = 'low';
+                if (as) { link.as = as; link.crossOrigin = 'anonymous'; }
+                link.href = href;
+                document.head.appendChild(link);
+            }
+            ['fx/page.js', 'fx/core.js', 'fx/figures.js', 'fx/skills.js', 'fx/portrait.js', 'vendor/motion.js', 'vendor/three.js']
+                .forEach(function (file) { ahead('modulepreload', file); });
+            ahead('preload', 'assets/portrait-dots-' + (saved === 'light' ? 'light' : 'dark') + '.bin', 'fetch');
         })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

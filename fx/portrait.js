@@ -218,6 +218,7 @@ export async function startPortrait() {
     let opening = null; // the first closing of the lens, from the whole photo down to nothing
     let used = false;
     let broken = false; // no dots for this theme
+    let resting = null; // where a mouse was last seen over the portrait
 
     const overPhoto = (x, y) => x > box.x - 10 && x < box.x + box.w + 10 && y > box.y - 10 && y < box.y + box.h;
     const local = (e) => {
@@ -250,12 +251,14 @@ export async function startPortrait() {
         drift.x.to = (0.5 - x / u.uView.value.x) * 34;
         drift.y.to = (0.5 - y / u.uView.value.y) * 24;
         if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
-            if (overPhoto(x, y) && !e.target.closest('a, button')) open(x, y);
+            resting = overPhoto(x, y) && !e.target.closest('a, button') ? [x, y] : null;
+            if (resting) open(x, y);
             else radius.to = 0;
         }
         poke();
     });
     hero.addEventListener('pointerleave', () => {
+        resting = null;
         radius.to = 0;
         poke();
     });
@@ -283,6 +286,9 @@ export async function startPortrait() {
             u.uShow.value = clamp(opening * 5);
             if (opening === 1) {
                 opening = null;
+                // The pointer may already be waiting on the portrait, perhaps since before this file loaded
+                if (resting) open(...resting);
+                else if (matchMedia('(hover: hover)').matches && holder.matches(':hover')) open(box.x + box.w * 0.45, box.y + box.h * 0.27);
                 hint.hidden = used;
             }
         }
