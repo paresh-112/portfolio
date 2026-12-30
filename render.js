@@ -100,6 +100,15 @@
             css.push(`:root[data-theme="dark"]{${dark}}`);
         }
 
+        // A primary colour chosen in the admin also replaces the marigold, with text that stays readable on it
+        if (primary.toLowerCase() !== DEFAULT_PRIMARY) {
+            const [r, g, b] = [1, 3, 5].map((i) => parseInt(primary.slice(i, i + 2), 16) / 255)
+                .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+            const bright = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.2;
+            css.push(`:root:root{--marigold:${primary};--marigold-lift:color-mix(in srgb, ${primary} 86%, white);--marigold-ink:var(--indigo);`
+                + `--on-marigold:${bright ? '#141a2b' : '#ffffff'};--field:${bright ? '#ffffff' : `color-mix(in srgb, ${primary} 30%, #0b0e16)`};}`);
+        }
+
         const font = HEADING_FONTS[theme.headingFont] ? theme.headingFont : DEFAULT_FONT;
         if (font !== DEFAULT_FONT) {
             const link = document.createElement('link');
@@ -156,7 +165,7 @@
         document.getElementById('navMenu').innerHTML = shown
             .map(({ key, cfg }) => `<li><a href="#${key}" class="nav-link">${esc(cfg.label)}</a></li>`)
             .join('')
-            + '<li><a href="/nikharai/" class="nav-link nav-product" title="NikharAI, a free Mac app I built">NikharAI<span class="nav-new">New</span></a></li>';
+            + '<li><a href="/nikharai/" class="nav-link nav-product" title="NikharAI, a free app I built">NikharAI <span class="nav-new">New</span></a></li>';
         document.querySelector('.nav-cta').hidden = !data.sections?.contact?.show;
     }
 
@@ -177,9 +186,9 @@
         const linkedin = safeUrl(p.linkedin);
 
         document.getElementById('heroCopy').innerHTML = `
-            ${p.openToWork !== false && p.status ? `<p class="hero-status"><span class="pulse-dot"></span>${esc(p.status)}</p>` : ''}
-            <h1 class="hero-name">${esc(first)}${rest ? ` <span class="name-last">${esc(rest)}</span>` : ''}</h1>
-            <p class="hero-tagline">${p.role ? `<span class="hero-role">${esc(p.role)}.</span> ` : ''}${headline}${accent}</p>
+            ${p.openToWork !== false && p.status ? `<p class="hero-status"><span class="live-dot"></span>${esc(p.status)}</p>` : ''}
+            <h1 class="hero-name"><span class="name-line">${esc(first)}</span>${rest ? ` <span class="name-line name-last">${esc(rest)}</span>` : ''}</h1>
+            <p class="hero-tagline">${p.role ? `<span class="hero-role" id="heroRole">${esc(p.role)}</span> ` : ''}<span class="hero-claim">${headline}${accent}</span></p>
             <p class="hero-lede">${rich(p.lede)}</p>
             <div class="hero-actions">
                 ${data.sections?.projects?.show !== false ? '<a href="#projects" class="btn btn-primary">See my work <i class="fas fa-arrow-right"></i></a>' : ''}
@@ -197,8 +206,21 @@
         document.getElementById('demoSteps').innerHTML = ['fa-brain', 'fa-magnifying-glass', 'fa-screwdriver-wrench', 'fa-shield-halved', 'fa-bolt']
             .map((ic, i) => `<li data-step="${i}"><span class="step-icon"><i class="fas ${ic}"></i></span><span class="step-label">${esc(list(firstRun.steps)[i])}</span><span class="step-ms"></span></li>`)
             .join('');
-        document.querySelector('.agent-demo').hidden = !list(data.demo).length;
-        document.querySelector('.hero-inner').classList.toggle('no-demo', !list(data.demo).length);
+        document.querySelector('.run-band').hidden = !list(data.demo).length;
+        document.getElementById('portrait').alt = `Portrait of ${p.name || 'the site owner'}`;
+    }
+
+    // One long line of tools (admin: Scrolling tech strip). The copies only fill the width, so they stay out of
+    // the accessibility tree.
+    function renderTechStrip(data) {
+        const el = document.getElementById('techStrip');
+        const items = list(data.marquee);
+        el.hidden = !items.length;
+        const run = items.map((t) => `<li><i class="${esc(icon(t.icon))}" aria-hidden="true"></i>${esc(t.label)}</li>`).join('');
+        el.innerHTML = `<div class="strip-track">
+            <ul class="strip-run">${run}</ul>
+            <ul class="strip-run" aria-hidden="true">${run}</ul>
+        </div>`;
     }
 
     function renderAbout(data, cfg, n) {
@@ -241,12 +263,14 @@
     function renderSkills(data, cfg, n) {
         return `<div class="container">
             ${sectionHead(cfg, n)}
+            <div class="skills-layout" id="skillsLayout">
             <div class="bento skills-bento">
-                ${list(data.skills).map((g) => `
-                <article class="tile skill-tile${g.wide ? ' tile-wide' : ''} reveal" data-tone="${tone(g.tone)}">
+                ${list(data.skills).map((g, i) => `
+                <article class="tile skill-tile${g.wide ? ' tile-wide' : ''} reveal" data-tone="${tone(g.tone)}" data-group="${i}">
                     <div class="skill-head"><span class="skill-icon"><i class="${esc(icon(g.icon))}"></i></span><h3>${esc(g.name)}</h3></div>
                     <ul class="chips">${list(g.items).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
                 </article>`).join('')}
+            </div>
             </div>
         </div>`;
     }
@@ -281,10 +305,8 @@
                     return `
                 <article class="featured-card reveal" data-tone="${tone(pr.tone)}" id="${esc(id)}">
                     <div class="featured-side">
-                        <div class="featured-head">
-                            <span class="featured-icon"><i class="${esc(icon(pr.icon))}"></i></span>
-                            ${pr.status ? `<span class="featured-status"><span class="pulse-dot"></span> ${esc(pr.status)}</span>` : ''}
-                        </div>
+                        <div class="featured-fig" data-figure="${esc(id)}" aria-hidden="true"><i class="${esc(icon(pr.icon))}"></i></div>
+                        ${pr.status ? `<p class="featured-status"><span class="live-dot"></span> ${esc(pr.status)}</p>` : ''}
                         <h3>${esc(pr.name)}</h3>
                         <p class="featured-tagline">${esc(pr.tagline)}</p>
                         ${pr.intro ? `<p class="featured-intro">${rich(pr.intro)}</p>` : ''}
@@ -383,20 +405,21 @@
         el.innerHTML = `<div class="container">
             <div class="product-card reveal">
                 <div class="product-copy">
-                    <p class="section-index"><span class="product-badge">New</span>Side project · free for Mac</p>
+                    <p class="section-index">Side project</p>
                     <h2 class="product-title">NikharAI</h2>
-                    <p class="product-lede">Type it your way, send it in clear English. A Mac app I built that turns rough Hinglish and Gujarati into clear prompts for AI coding agents, checks your English, drafts replies and explains any word in your language. A small model runs on your Mac, so NikharAI never sends your text anywhere.</p>
+                    <p class="product-lede">Type it your way, send it in clear English. An app I built that turns rough Hinglish and Gujarati into clear prompts for AI coding agents, rephrases your English and checks its grammar, drafts replies and explains any word in your language. A small model runs on your own computer, so NikharAI never sends your text anywhere.</p>
                     <ul class="product-points">
                         <li><i class="fas fa-check"></i> Free, no account</li>
-                        <li><i class="fas fa-check"></i> Runs on your Mac</li>
-                        <li><i class="fas fa-check"></i> Hindi · Gujarati · English</li>
+                        <li><i class="fas fa-check"></i> Mac, with a beta for Windows and Ubuntu</li>
+                        <li><i class="fas fa-check"></i> Hindi, Gujarati and English</li>
                     </ul>
                     <div class="product-actions">
                         <a class="btn btn-primary" href="/nikharai/">See NikharAI <i class="fas fa-arrow-right"></i></a>
-                        <a class="btn btn-ghost" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg"><i class="fab fa-apple"></i> Download for Mac</a>
+                        <a class="btn btn-ghost" href="/nikharai/#start"><i class="fas fa-download"></i> Download</a>
                     </div>
                 </div>
-                <figure class="product-shot">
+                <figure class="product-shot" id="productShot">
+                    <p class="product-typed" aria-hidden="true"><span>please check why the export button dont work on the reports page</span></p>
                     <img src="/nikharai/assets/suggestions-fixed.png" width="460" height="308" loading="lazy" decoding="async"
                          alt="NikharAI's card beside a selected sentence, with the corrected sentence, a shorter one and a clearer one.">
                 </figure>
@@ -437,6 +460,7 @@
         applyMeta(data.meta);
         renderNav(data, shown);
         renderHero(data);
+        renderTechStrip(data);
         renderProduct();
 
         Object.keys(SECTION_RENDERERS).forEach((key) => {
@@ -456,6 +480,8 @@
         const script = document.createElement('script');
         script.src = 'script.js';
         script.async = false;
+        // Motion, 3D and line drawings are extras on top of a page that already works
+        script.onload = () => import('./fx/page.js').catch((err) => console.warn('Animations are off:', err));
         document.body.appendChild(script);
     }
 

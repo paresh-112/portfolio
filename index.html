@@ -71,8 +71,8 @@
     }
     </script>
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f7f6f1" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0e16" media="(prefers-color-scheme: dark)">
     <!-- Apply the saved theme before first paint so the page never flashes the wrong one -->
     <script>
         (function () {
@@ -85,7 +85,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="widgets.css">
@@ -111,6 +111,9 @@
                     <i class="fas fa-magnifying-glass"></i>
                     <kbd class="kbd-hint"><span class="kbd-mod">⌘</span>K</kbd>
                 </button>
+                <button class="icon-btn" id="motionToggle" type="button" aria-label="Pause animations" title="Pause animations" hidden>
+                    <i class="fas fa-pause"></i>
+                </button>
                 <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme">
                     <i class="fas fa-moon theme-icon-dark"></i>
                     <i class="fas fa-sun theme-icon-light"></i>
@@ -127,7 +130,8 @@
     <noscript><p class="load-error">This portfolio needs JavaScript to show its content. You can still <a href="Paresh_Prajapati_Resume.pdf">download the resume</a>.</p></noscript>
 
     <main id="main">
-        <!-- Hero: who he is and what he ships, beside a live agent run. render.js fills it from the content. -->
+        <!-- Hero: who he is, beside his portrait. render.js fills the copy; fx/field.js turns the portrait
+             into points around the pointer. The <img> is the real picture and stays when WebGL is off. -->
         <section id="home" class="hero">
             <div class="container hero-inner">
                 <!-- Static copy for search engines and link previews; render.js replaces it -->
@@ -143,29 +147,41 @@
                     </div>
                 </div>
 
-                <aside class="agent-demo" aria-label="Animated example of an AI agent answering a question">
+                <div class="hero-portrait" id="heroPortrait">
+                    <div class="plate" aria-hidden="true"></div>
+                    <img class="portrait" id="portrait" src="assets/portrait.webp"
+                         srcset="assets/portrait-640.webp 640w, assets/portrait.webp 1000w"
+                         sizes="(max-width: 960px) 92vw, 620px" width="1000" height="930"
+                         fetchpriority="high" alt="Portrait of Paresh Prajapati">
+                    <p class="portrait-hint" id="portraitHint" aria-hidden="true" hidden></p>
+                </div>
+            </div>
+            <canvas class="hero-field" id="heroField" aria-hidden="true"></canvas>
+        </section>
+
+        <!-- The tools he uses, moved by the visitor's own scrolling -->
+        <section class="tech-strip" id="techStrip" aria-label="Tools I use"></section>
+
+        <!-- A scripted agent run, laid out as the pipeline it is -->
+        <section class="run-band" aria-label="Animated example of an AI agent answering a question">
+            <div class="container">
+                <div class="agent-demo">
                     <div class="demo-head">
-                        <span class="demo-title"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span> agent run</span>
+                        <span class="demo-title">Agent run</span>
                         <span class="demo-project" id="demoProject"></span>
-                    </div>
-                    <div class="demo-query">
-                        <span class="demo-prompt">&gt;</span>
-                        <span id="demoQuery"></span><span class="demo-caret" aria-hidden="true"></span>
-                    </div>
-                    <ol class="demo-steps" id="demoSteps"></ol>
-                    <p class="demo-answer" id="demoAnswer"></p>
-                    <div class="demo-foot">
-                        <span><i class="fas fa-circle-check"></i> deployed</span>
                         <button type="button" class="demo-terminal" id="heroTerminal" title="Open the interactive terminal">
-                            <i class="fas fa-terminal"></i> terminal <kbd>~</kbd>
+                            <i class="fas fa-terminal"></i> Open terminal <kbd>~</kbd>
                         </button>
                     </div>
-                </aside>
+                    <p class="demo-query"><span id="demoQuery"></span><span class="demo-caret" aria-hidden="true"></span></p>
+                    <ol class="demo-steps" id="demoSteps"></ol>
+                    <p class="demo-answer" id="demoAnswer"></p>
+                </div>
             </div>
         </section>
 
         <section id="projects" class="section"></section>
-        <section id="product" class="section product-section" aria-label="NikharAI, a Mac app I built"></section>
+        <section id="product" class="section product-section" aria-label="NikharAI, an app I built"></section>
         <section id="experience" class="section"></section>
         <section id="about" class="section section-tint"></section>
         <section id="skills" class="section"></section>
@@ -216,8 +232,8 @@
                     </div>
                 </div>
                 <div class="chat-header-actions">
-                    <button id="clear-chat" class="chat-action" title="Clear conversation"><i class="fas fa-rotate-left"></i></button>
-                    <button id="close-chat" class="chat-action close-chat" title="Close">&times;</button>
+                    <button id="clear-chat" class="chat-action" title="Clear conversation" aria-label="Clear conversation"><i class="fas fa-rotate-left"></i></button>
+                    <button id="close-chat" class="chat-action close-chat" title="Close" aria-label="Close chat">&times;</button>
                 </div>
             </div>
             <div id="chat-messages" class="chat-messages">

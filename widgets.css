@@ -16,7 +16,7 @@
     --text-muted: #a3a8b8;
     --accent-color: #fbbf24;
     --success-color: #34d399;
-    --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #2dd4bf 130%);
+    --gradient: #f2a41f;
     --radius: 16px;
     --shadow-card: 0 10px 40px rgba(2, 6, 18, 0.5);
 }
@@ -63,11 +63,11 @@
     border-radius: 50%;
     background: var(--gradient);
     border: none;
-    color: white;
+    color: #141a2b;
     font-size: 1.5rem;
     cursor: pointer;
-    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.45);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 24px rgba(6, 9, 18, 0.35);
+    transition: background-color 0.2s ease, transform 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -75,7 +75,7 @@
 }
 
 .chat-toggle:hover {
-    transform: scale(1.08) rotate(5deg);
+    background: #ffb63d;
 }
 
 .chat-toggle-badge {
@@ -106,7 +106,7 @@
     flex-direction: column;
     overflow: hidden;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transition: opacity 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
     transform-origin: bottom right;
 }
 
@@ -114,12 +114,15 @@
     opacity: 0;
     transform: scale(0.85) translateY(20px);
     pointer-events: none;
+    /* Out of the Tab order too, once the closing animation is over */
+    visibility: hidden;
+    transition: opacity 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), visibility 0s 0.35s;
 }
 
 .chat-header {
     padding: 0.9rem 1.2rem;
     background: var(--gradient);
-    color: white;
+    color: #141a2b;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -183,11 +186,11 @@
 }
 
 .chat-action {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(20, 26, 43, 0.12);
     border: none;
-    color: white;
-    width: 32px;
-    height: 32px;
+    color: #141a2b;
+    width: 40px;
+    height: 40px;
     border-radius: 9px;
     font-size: 0.9rem;
     cursor: pointer;
@@ -198,7 +201,7 @@
 }
 
 .chat-action:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(20, 26, 43, 0.22);
 }
 
 .chat-action.close-chat {
@@ -505,6 +508,7 @@
 
 .chat-input-container input {
     flex: 1;
+    min-width: 0;
     padding: 0.8rem 1rem;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -526,7 +530,7 @@
     border-radius: 11px;
     background: var(--gradient);
     border: none;
-    color: white;
+    color: #141a2b;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -719,6 +723,8 @@
 .terminal-overlay.hidden {
     opacity: 0;
     pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s 0.25s;
 }
 
 .terminal-window {
@@ -854,5 +860,18 @@
     .send-btn {
         width: 42px;
         height: 42px;
+    }
+}
+
+/* Touch: comfortable targets, and 16px text so iOS doesn't zoom into the field */
+@media (max-width: 960px) {
+    .suggestion-chip {
+        min-height: 40px;
+        padding: 0.5rem 0.9rem;
+        font-size: 0.86rem;
+    }
+
+    .chat-input-container input {
+        font-size: 16px;
     }
 }

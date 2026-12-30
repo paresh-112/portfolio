@@ -5,6 +5,31 @@ const MOTION_OK = window.matchMedia('(prefers-reduced-motion: no-preference)').m
 const FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
 const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
+// One switch for everything that moves by itself. The button in the header flips it (WCAG 2.2.2).
+window.siteMotion = {
+    ok: MOTION_OK,
+    paused: false,
+    listeners: new Set(),
+    set(paused) {
+        this.paused = paused;
+        document.documentElement.classList.toggle('motion-paused', paused);
+        this.listeners.forEach((fn) => fn(paused));
+    }
+};
+
+const motionToggle = document.getElementById('motionToggle');
+if (MOTION_OK) {
+    motionToggle.hidden = false;
+    motionToggle.addEventListener('click', () => {
+        const paused = !window.siteMotion.paused;
+        window.siteMotion.set(paused);
+        const label = paused ? 'Play animations' : 'Pause animations';
+        motionToggle.setAttribute('aria-label', label);
+        motionToggle.title = label;
+        motionToggle.querySelector('i').className = paused ? 'fas fa-play' : 'fas fa-pause';
+    });
+}
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Show Ctrl instead of ⌘ for keyboard hints off Apple devices
@@ -71,7 +96,10 @@ backToTop.addEventListener('click', () => {
 
 function scrollToTarget(selector) {
     const target = document.querySelector(selector);
-    target?.scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'start' });
+    const behavior = MOTION_OK ? 'smooth' : 'auto';
+    // A card in the sticky stack reports where it is stuck, not where it belongs, so fx/page.js notes its place
+    if (target?.dataset.naturalTop) window.scrollTo({ top: Number(target.dataset.naturalTop), behavior });
+    else target?.scrollIntoView({ behavior, block: 'start' });
 }
 
 // ============ Theme ============
@@ -86,19 +114,40 @@ function updateThemeLabel() {
     themeToggle.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
 }
 
+// The switch happens a moment after the click, inside the transition, so a second click must start from
+// the theme that was asked for, not the one still on screen
+let wantedTheme = null;
+
 function toggleTheme() {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
+    const next = (wantedTheme || currentTheme()) === 'dark' ? 'light' : 'dark';
+    wantedTheme = next;
+    const apply = () => {
+        document.documentElement.dataset.theme = next;
+        updateThemeLabel();
+        document.dispatchEvent(new CustomEvent('themechange'));
+    };
+    if (MOTION_OK && document.startViewTransition) {
+        // The new theme opens as a circle from the button (styles.css, ::view-transition-new)
+        const box = themeToggle.getBoundingClientRect();
+        document.documentElement.style.setProperty('--vt-x', `${box.left + box.width / 2}px`);
+        document.documentElement.style.setProperty('--vt-y', `${box.top + box.height / 2}px`);
+        document.startViewTransition(apply).ready.catch(() => {}); // skipped by a newer click: apply still runs
+    } else {
+        apply();
+    }
     try {
         localStorage.setItem('theme', next);
     } catch (e) {
         // Storage blocked (private mode): the choice lasts for this visit only
     }
-    updateThemeLabel();
 }
 
 themeToggle.addEventListener('click', toggleTheme);
-systemDark.addEventListener('change', updateThemeLabel);
+systemDark.addEventListener('change', () => {
+    wantedTheme = null;
+    updateThemeLabel();
+    document.dispatchEvent(new CustomEvent('themechange'));
+});
 updateThemeLabel();
 
 // ============ Scroll reveal ============
@@ -110,6 +159,8 @@ document.querySelectorAll('.bento, .featured-list, .timeline, .edu-list, .hero-s
 });
 
 if ('IntersectionObserver' in window) {
+    // Only now is it safe to hide them: without this script they would never come back
+    document.documentElement.classList.add('can-reveal');
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -190,11 +241,11 @@ const toSlug = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/
     }
 
     let heroVisible = true;
-    new IntersectionObserver(([entry]) => {
-        heroVisible = entry.isIntersecting;
+    new IntersectionObserver((entries) => {
+        heroVisible = entries.at(-1).isIntersecting;
     }).observe(demo);
     const whenVisible = async () => {
-        while (!heroVisible || document.hidden) await sleep(400);
+        while (!heroVisible || document.hidden || window.siteMotion.paused) await sleep(400);
     };
 
     (async function loop() {
@@ -203,6 +254,7 @@ const toSlug = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/
             const timings = (run.steps || []).map((_, i) => (i === run.steps.length - 1 ? 500 + Math.round(Math.random() * 400) : 20 + Math.round(Math.random() * 260)));
             await whenVisible();
             for (let c = 0; c <= run.query.length; c++) {
+                await whenVisible();
                 paint(run, { typed: c });
                 await sleep(28);
             }
@@ -301,7 +353,7 @@ const CMDK_ITEMS = [
     ...[...(SITE_DATA.projects?.featured || []), ...(SITE_DATA.projects?.more || [])]
         .filter((pr) => document.getElementById(toSlug(pr.id || pr.name)))
         .map((pr) => ({ group: 'Projects', label: pr.name, hint: pr.tagline, icon: pr.icon || 'fas fa-folder', run: () => scrollToTarget(`#${toSlug(pr.id || pr.name)}`) })),
-    { group: 'Products', label: 'NikharAI', hint: 'Free Mac app: clear English from Hinglish and Gujarati', icon: 'fas fa-wand-magic-sparkles', keywords: 'nikhar mac app product download', run: () => { window.location.href = '/nikharai/'; } },
+    { group: 'Products', label: 'NikharAI', hint: 'Free app: clear English from Hinglish and Gujarati', icon: 'fas fa-wand-magic-sparkles', keywords: 'nikhar mac windows ubuntu app product download', run: () => { window.location.href = '/nikharai/'; } },
     { group: 'Actions', label: 'Ask my AI assistant', icon: 'fas fa-wand-magic-sparkles', keywords: 'chat bot question', run: () => openChat() },
     ...(document.querySelector('[data-resume]') ? [{ group: 'Actions', label: 'Download resume', icon: 'fas fa-file-arrow-down', keywords: 'cv pdf', run: () => document.querySelector('[data-resume]').click() }] : []),
     ...(copyEmailBtn ? [{ group: 'Actions', label: 'Copy email address', icon: 'fas fa-copy', keywords: 'contact mail', run: () => copyEmail() }] : []),
@@ -1163,6 +1215,12 @@ chatInput.addEventListener('keypress', (e) => {
 });
 
 // ---- Entry points into the chat from the page ----
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !chatContainer.contains(document.activeElement)) return;
+    chatContainer.classList.add('hidden');
+    document.getElementById('chat-toggle').focus();
+});
+
 function openChat(question) {
     chatContainer.classList.remove('hidden');
     if (question) {
