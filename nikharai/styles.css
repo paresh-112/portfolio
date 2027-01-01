@@ -276,6 +276,7 @@ kbd {
 .feature:first-of-type { padding-top: 32px; }
 .shot { display: grid; place-items: center; padding: 28px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--primary-soft), color-mix(in srgb, var(--glow) 14%, var(--bg-alt))); }
 .shot img { border-radius: 12px; box-shadow: var(--shadow-lg); background: var(--surface); }
+picture { display: contents; }
 .feature.flip .feature-copy { order: 2; }
 .tagline { color: var(--primary); font-weight: 700; font-size: 0.92rem; margin-bottom: 0.6em; }
 .feature h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); letter-spacing: -0.025em; }
@@ -417,6 +418,8 @@ details p { color: var(--muted); margin-top: -4px; padding-bottom: 8px; }
 .prose figcaption { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
 .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .figs figure { margin: 12px 0; padding: 16px; }
+/* The app's cards: their pictures have round, see-through corners. */
+.shot img.card-shot, .prose figure img.card-shot, .float-card.card-shot { border-radius: 16px; background: none; }
 @media (max-width: 700px) { .figs { grid-template-columns: 1fr; } }
 .howto { list-style: none; padding: 0 !important; counter-reset: step; }
 .howto > li { position: relative; padding-left: 52px; margin-bottom: 28px; counter-increment: step; }

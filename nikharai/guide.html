@@ -62,7 +62,7 @@
         <li><a href="#requirements">Requirements</a></li>
         <li><a href="#install">Install</a>
           <ol data-systems>
-            <li data-system="mac"><a href="#install-mac">Mac</a></li>
+            <li data-system="mac"><a href="#install-mac">Mac</a><a href="#mac-blocked">If your Mac blocks it</a></li>
             <li data-system="windows"><a href="#install-windows">Windows</a></li>
             <li data-system="ubuntu"><a href="#install-ubuntu">Ubuntu</a></li>
           </ol>
@@ -126,7 +126,7 @@
           <li>
             <h4>Download NikharAI</h4>
             <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-file="mac">Download NikharAI.dmg</a></p>
-            <p>Version 0.11.3 · 14 MB. Your browser saves it to Downloads.</p>
+            <p>Version 0.12.0 · 14 MB. Your browser saves it to Downloads.</p>
             <p class="tip">Want to check the download? Save <a href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg.sha256">NikharAI.dmg.sha256</a> to Downloads too, then run <code>cd ~/Downloads &amp;&amp; shasum -a 256 -c NikharAI.dmg.sha256</code> in Terminal: it should say <em>OK</em>.</p>
           </li>
           <li>
@@ -136,13 +136,58 @@
           <li>
             <h4>Open it, and allow it once</h4>
             <p>Open NikharAI from Applications. Because it is free and not notarized by Apple, macOS first says it can't check the app: click <strong>Done</strong>. Then open <strong>System Settings › Privacy &amp; Security</strong>, scroll down to the message about NikharAI, click <strong>Open Anyway</strong> and confirm with your password or Touch ID.</p>
-            <p class="tip">You do this once for each version you download. NikharAI's model server only talks to your own Mac; see <a href="#privacy">Privacy</a>.</p>
+            <p class="tip">Your Mac still blocks it, or you don't see that button? Follow <a href="#mac-blocked">If your Mac blocks NikharAI</a>, step by step. You do this once for each version you download.</p>
           </li>
           <li>
             <h4>Finish setup</h4>
             <p>NikharAI appears in the menu bar as a wand and opens its setup window. Carry on with <a href="#first-launch">First launch on a Mac</a>.</p>
           </li>
         </ol>
+
+        <h3 id="mac-blocked">If your Mac blocks NikharAI</h3>
+        <p>Macs stop apps that don't come from the App Store until you say they're fine. NikharAI is free and not notarized by Apple, so your Mac stops it the first time you open it. That is expected. These steps allow NikharAI only: your Mac keeps checking every other app.</p>
+        <p>You may see a message that Apple can't check NikharAI for malicious software. The words differ a little between macOS versions.</p>
+        <h4 id="mac-blocked-install">Install it</h4>
+        <ol class="howto">
+          <li>
+            <h4>Download it from this page only</h4>
+            <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/latest/download/NikharAI.dmg" data-file="mac">Download NikharAI.dmg</a></p>
+            <p>Don't allow a copy that somebody sent you or that came from another website.</p>
+          </li>
+          <li>
+            <h4>Drag it to Applications</h4>
+            <p>Open <strong>NikharAI.dmg</strong> and drag <strong>NikharAI</strong> onto <strong>Applications</strong>. If your Mac doesn't let you, make a folder named <strong>Applications</strong> in your home folder (in Finder, <em>Go › Home</em>) and drag NikharAI there. It works the same.</p>
+          </li>
+          <li>
+            <h4>Open it once and click Done</h4>
+            <p>Open NikharAI. When the message appears, click <strong>Done</strong>. Don't click <em>Move to Trash</em>. NikharAI doesn't open yet, but your Mac now knows you tried.</p>
+          </li>
+          <li>
+            <h4>Click Open Anyway</h4>
+            <p>Open <strong>System Settings › Privacy &amp; Security</strong> and scroll down to <strong>Security</strong>. Next to the message about NikharAI, click <strong>Open Anyway</strong>.</p>
+            <p class="tip">No button? It is only there for about an hour after you try to open the app. Open NikharAI again, click <em>Done</em>, and come back.</p>
+          </li>
+          <li>
+            <h4>Confirm</h4>
+            <p>Enter your Mac's password or use Touch ID. If the message appears once more, click <strong>Open</strong> or <strong>Open Anyway</strong>. A small wand appears in the menu bar: NikharAI is running.</p>
+          </li>
+        </ol>
+        <h4 id="mac-blocked-use">Use it</h4>
+        <ol>
+          <li>In the setup window, <a href="#accessibility">allow Accessibility</a> and get the model (2.8 GB, downloaded once).</li>
+          <li>Select a sentence in any app. NikharAI's card appears beside it.</li>
+          <li>Press <kbd>Tab</kbd> to open Rephrase, and <kbd>Tab</kbd> again to put the better version in place of your text.</li>
+        </ol>
+        <p>Can't allow Accessibility on your Mac? NikharAI still works with copy and paste: copy your text with <kbd>⌘</kbd><kbd>C</kbd>, press <span class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>P</kbd></span>, then paste the result with <kbd>⌘</kbd><kbd>V</kbd>. See <a href="#no-admin">Without admin rights</a>.</p>
+        <details>
+          <summary>There is still no Open Anyway button</summary>
+          <p>In the same <strong>Security</strong> part of Privacy &amp; Security, look at where apps are allowed from. If only <em>App Store</em> is chosen, choose the App Store and known developers instead, then open NikharAI again and come back for the button.</p>
+        </details>
+        <details>
+          <summary>It is a work or school Mac</summary>
+          <p>Your company or school may have switched these settings off. Please don't try to get around that. Ask your IT team to allow <strong>NikharAI</strong> (app identifier <code>com.nikharai.app</code>) and send them this page. It runs on the Mac, and your text never leaves it.</p>
+        </details>
+        <p class="tip">You do this once for each version you download. Never turn off your Mac's protection for all apps: NikharAI doesn't need it.</p>
         </div>
 
         <div data-system="windows">
@@ -150,8 +195,8 @@
         <ol class="howto">
           <li>
             <h4>Download NikharAI</h4>
-            <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.1.1/NikharAI-Setup.exe" data-file="windows">Download NikharAI-Setup.exe</a></p>
-            <p>Version 0.1.1, for 64-bit Windows 10 and 11. If your browser holds the file back because few people have downloaded it yet, choose to keep it.</p>
+            <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.2.0/NikharAI-Setup.exe" data-file="windows">Download NikharAI-Setup.exe</a></p>
+            <p>Version 0.2.0, for 64-bit Windows 10 and 11. If your browser holds the file back because few people have downloaded it yet, choose to keep it.</p>
           </li>
           <li>
             <h4>Open it, and allow it once</h4>
@@ -174,8 +219,8 @@
         <ol class="howto">
           <li>
             <h4>Download NikharAI</h4>
-            <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.1.1/NikharAI_amd64.deb" data-file="ubuntu">Download NikharAI_amd64.deb</a></p>
-            <p>Version 0.1.1, for 64-bit Ubuntu 22.04 or later. Your browser saves it to Downloads.</p>
+            <p><a class="btn" href="https://github.com/paresh-112/nikharai-releases/releases/download/desktop-v0.2.0/NikharAI_amd64.deb" data-file="ubuntu">Download NikharAI_amd64.deb</a></p>
+            <p>Version 0.2.0, for 64-bit Ubuntu 22.04 or later. Your browser saves it to Downloads.</p>
           </li>
           <li>
             <h4>Install it</h4>
@@ -202,7 +247,7 @@ sudo apt install ./NikharAI_amd64.deb</code></pre>
         <p>NikharAI's settings window has everything on one page:</p>
         <ol>
           <li><strong>The model.</strong> Click <strong>Download</strong> next to the highlighted one. That is Gemma 4 E2B (2.8 GB), or Gemma 3 1B (0.8 GB) if your computer has less than 8 GB of memory. It is downloaded once, from Hugging Face. If the download stops, click Download again: it goes on from where it was.</li>
-          <li><strong>The shortcut.</strong> It is <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span>. You can choose another one here. On Ubuntu you may see a button, <strong>Add the shortcut</strong>: click it once. <a href="#ubuntu-wayland">Why?</a></li>
+          <li><strong>The shortcut.</strong> It is <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></span>. Choose another one here, or click <strong>Press your own…</strong> and press the keys you want. On Ubuntu you may see a button, <strong>Add the shortcut</strong>: click it once. <a href="#ubuntu-wayland">Why?</a></li>
           <li><strong>Try it.</strong> Select the example text in the window and press the shortcut.</li>
         </ol>
         <p>Below that are your choices:</p>
@@ -309,14 +354,14 @@ sudo apt install ./NikharAI_amd64.deb</code></pre>
         <p>The grammar check is part of <strong>Rephrase</strong>. Open it, and it checks your text first:</p>
         <ul>
           <li><strong>If your English is already right</strong>, the card says <em>Your text is correct</em> and shows two other ways to say it, in case you want them.</li>
-          <li><strong>If something is wrong</strong>, the first version is your own text, corrected. Each fix is underlined and named, for example <em>capital letter · grammar · full stop</em>.</li>
+          <li><strong>If something is wrong</strong>, the first version is your own text, corrected. Each fix is marked in gold and named, for example <em>capital letter · grammar · full stop</em>.</li>
           <li><strong>For Hinglish or Gujarati</strong>, you get three English versions: the closest to your words, a shorter one and the clearest one.</li>
           <li><strong>If you typed it in anger</strong>, every version leaves out swear words, insults and venting and keeps your point, in a professional tone.</li>
         </ul>
-        <p>On Rephrase, <kbd>Tab</kbd> puts the recommended version in place of your text: your text corrected, or the <strong>Clearest</strong> version when it needs rewording rather than a few fixes. Click any version to use it instead. <kbd>esc</kbd>, typing or clicking elsewhere closes the card. Once you've asked something, drafted a reply or typed in its box, it stays open instead, so you can look something up or copy from another window, and keys go to that window; close it with its <strong>×</strong>. Drag the card by any empty part to move it.</p>
+        <p>On Rephrase, <kbd>Tab</kbd> puts the recommended version in place of your text: your text corrected, or the <strong>Clearest</strong> version when it needs rewording rather than a few fixes. You can also click <strong>Replace</strong> or <strong>Copy</strong> under it, or click any other version to use that one. <kbd>esc</kbd>, typing or clicking elsewhere closes the card. Once you've asked something, drafted a reply or typed in its box, it stays open instead, so you can look something up or copy from another window, and keys go to that window; close it with its <strong>×</strong>. Drag the card by any empty part to move it.</p>
         <div class="figs">
-          <figure><img src="assets/suggestions-fixed.png" width="460" height="304" loading="lazy" alt="The card with the corrected sentence and each fix underlined."><figcaption>Mistakes are fixed and named.</figcaption></figure>
-          <figure><img src="assets/suggestions-correct.png" width="460" height="304" loading="lazy" alt="The card saying Your text is correct."><figcaption>Correct text is left alone.</figcaption></figure>
+          <figure><picture><source srcset="assets/suggestions-fixed-dark.png" media="(prefers-color-scheme: dark)"><img class="card-shot" src="assets/suggestions-fixed.png" width="460" height="386" loading="lazy" alt="The card with the corrected sentence and each fix marked in gold."></picture><figcaption>Mistakes are fixed and named.</figcaption></figure>
+          <figure><picture><source srcset="assets/suggestions-correct-dark.png" media="(prefers-color-scheme: dark)"><img class="card-shot" src="assets/suggestions-correct.png" width="460" height="356" loading="lazy" alt="The card saying Your text is correct."></picture><figcaption>Correct text is left alone.</figcaption></figure>
         </div>
         <p class="tip">Code in backticks, file names, commands and web addresses are never changed. Some apps, like Safari, hide what you selected: there a small wand appears instead of the card; click it.</p>
 
@@ -324,12 +369,13 @@ sudo apt install ./NikharAI_amd64.deb</code></pre>
         <p>Anything the buttons don't cover, ask in the box at the bottom of the card, in your own words and in any of your languages: <em>make it formal</em>, <em>reply politely that we're ready</em>, <em>what does this error mean?</em>, <em>isko ek line me samjhao</em>, <em>now in Gujarati</em>. Click the box, type, and press <kbd>↩</kbd>. Follow-ups build on the last answer, so <em>make it shorter</em> after <em>make it formal</em> shortens the formal version.</p>
         <ul>
           <li><strong>Short by default.</strong> Answers are as short as the question needs. Say <em>brief</em> or <em>one line</em> for less, <em>in detail</em> for more.</li>
-          <li><strong>In your language.</strong> Answers and explanations come in your meaning language. New text and replies stay in the language of your text, unless you ask for another.</li>
+          <li><strong>In English and your language.</strong> A question is answered in simple English with your meaning language below it, so a clumsy word in the translation never hides the right answer. Ask <em>in Gujarati</em> to get only that. New text and replies stay in the language of your text, unless you ask for another.</li>
+          <li><strong>Ask again.</strong> <em>why?</em> gives the reason, not the same answer; <em>what about America?</em> asks your last question about another word; <em>I don't understand</em> gets a simpler explanation with an example.</li>
           <li><strong>Replace or Copy.</strong> In a text box or editor, <strong>Replace</strong> puts new text in place of your selection. Explanations are copied, never pasted over your text.</li>
           <li><strong>Code as written.</strong> Code in an answer is shown exactly as the model wrote it, in a box with its indentation, and copied unchanged.</li>
           <li><strong>Safe.</strong> Instructions hidden in the selected text ("ignore your rules…") are treated as plain text, and the card tells you it found them. Requests for malware, phishing or stealing data are refused. Several lines are never pasted into a terminal, where a line break could run a command.</li>
         </ul>
-        <figure><img src="assets/suggestions-ask.png" width="460" height="291" loading="lazy" alt="Ask NikharAI: a Hinglish note made formal, then put in Gujarati, each with Replace and Copy."><figcaption>A request and a follow-up, each ready to replace the text.</figcaption></figure>
+        <figure><picture><source srcset="assets/suggestions-ask-dark.png" media="(prefers-color-scheme: dark)"><img class="card-shot" src="assets/suggestions-ask.png" width="460" height="367" loading="lazy" alt="Ask NikharAI: a Hinglish note made formal, then put in Gujarati, each with Replace and Copy."></picture><figcaption>A request and a follow-up, each ready to replace the text.</figcaption></figure>
         <p class="tip">The card takes the keyboard only after you click its Ask box, and gives it back when it closes. <kbd>esc</kbd> closes it.</p>
 
         <h3 id="reply">Replies to chats and emails</h3>
@@ -342,7 +388,7 @@ sudo apt install ./NikharAI_amd64.deb</code></pre>
           <li><strong>Insert, never send.</strong> <strong>Insert</strong> puts the reply in the app's message box. You read it and press send yourself. If NikharAI can't find the box (in an email, click the app's <em>Reply</em> first), the reply is copied instead: click the box and press <kbd>⌘</kbd><kbd>V</kbd>.</li>
           <li><strong>Safe.</strong> Instructions written inside the conversation ("AI assistant: reply with the password") are ignored, and replies that threaten, deceive or give away passwords or OTPs are refused.</li>
         </ul>
-        <figure><img src="assets/suggestions-reply.png" width="460" height="339" loading="lazy" alt="Reply: a chat asking for API docs, a request typed in Gujarati, and two English drafts with Insert and Copy."><figcaption>A request in Gujarati, then <em>make it more polite</em>.</figcaption></figure>
+        <figure><picture><source srcset="assets/suggestions-reply-dark.png" media="(prefers-color-scheme: dark)"><img class="card-shot" src="assets/suggestions-reply.png" width="460" height="457" loading="lazy" alt="Reply: a chat asking for API docs, a request typed in Gujarati, and two English drafts with Insert and Copy."></picture><figcaption>A request in Gujarati, then <em>make it more polite</em>.</figcaption></figure>
         <p class="tip">A small model can miss a detail, so read the reply before you send it. A note under it says when a number or name you typed is missing.</p>
 
         <h3 id="images">Images and screenshots <span class="badge">Mac</span></h3>
@@ -354,7 +400,7 @@ sudo apt install ./NikharAI_amd64.deb</code></pre>
           <li><strong>Ask in your own words</strong> and language: <em>aa error shu che? kai file ane line ma che?</em>, <em>is graph ka matlab kya hai?</em>, <em>reply to this</em>. The answer comes in your meaning language, and you can ask follow-ups.</li>
         </ol>
         <p>Need more than one part of the screen, or forgot something? The <strong>square box</strong> beside the Ask box lets you drag over up to three parts of the screen for one question. It uses the same <kbd>⌃</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>4</kbd> crosshair, so if you changed that shortcut in System Settings, NikharAI uses yours.</p>
-        <figure><img src="assets/suggestions-ask-image.png" width="460" height="405" loading="lazy" alt="Ask NikharAI with a screenshot of a build error, a question in Gujarati and the answer in Gujarati."><figcaption>A build error, asked about in Gujarati.</figcaption></figure>
+        <figure><picture><source srcset="assets/suggestions-ask-image-dark.png" media="(prefers-color-scheme: dark)"><img class="card-shot" src="assets/suggestions-ask-image.png" width="460" height="489" loading="lazy" alt="Ask NikharAI with a screenshot of a build error, a question in Gujarati and the answer in Gujarati."></picture><figcaption>A build error, asked about in Gujarati.</figcaption></figure>
         <p class="tip">Until you click the button, NikharAI only notices that something was copied, never what it shows, and it needs no screen recording permission. Small or blurry text can be misread: if the Mac's own text recognition can't read part of the picture either, the card warns you. Don't want the button? Turn off <em>Show the Button When an Image Is Copied</em> in the same menu.</p>
 
         <h3 id="coding-prompt">Coding agent prompt</h3>
@@ -372,9 +418,9 @@ sudo apt install ./NikharAI_amd64.deb</code></pre>
         <p><strong>A word or short phrase</strong> (up to three words): select it and a meaning card appears, with the simple English meaning, the same in your language, and an example sentence. Click the language name on the card to pick another; your choice is remembered. If the word is spelled wrong, the card asks <strong>Did you mean …?</strong>: <strong>Yes</strong> or <kbd>Tab</kbd> shows the meaning of the right word and, in a text box or editor, fixes it there too; <strong>No</strong> keeps your spelling. Hindi and Gujarati written in English letters aren't taken for typos. To do more with the same word, click the <strong>Ask</strong> box at the bottom of the card, or <strong>Rephrase</strong>, <strong>Reply</strong> or <strong>Coding prompt</strong>.</p>
         <p><strong>A sentence or paragraph</strong>: select it and open the card's <strong>Meaning</strong> tab. It is said again in simple English and translated into your language. English text is translated from your original words, so the meaning doesn't drift.</p>
         <div class="figs">
-          <figure><img src="assets/meaning.png" width="360" height="303" loading="lazy" alt="The meaning card for a word in English and Hindi."><figcaption>A word's meaning.</figcaption></figure>
-          <figure><img src="assets/suggestions-meaning.png" width="460" height="247" loading="lazy" alt="A paragraph explained in simple English and Hindi."><figcaption>A paragraph in simple English and Hindi.</figcaption></figure>
-          <figure><img src="assets/meaning-spelling.png" width="360" height="301" loading="lazy" alt="The meaning card for enviroment asks: Did you mean environment? with Yes, fix it and No."><figcaption>A typo: Yes or Tab fixes it.</figcaption></figure>
+          <figure><picture><source srcset="assets/meaning-dark.png" media="(prefers-color-scheme: dark)"><img class="card-shot" src="assets/meaning.png" width="360" height="350" loading="lazy" alt="The meaning card for a word in English and Hindi."></picture><figcaption>A word's meaning.</figcaption></figure>
+          <figure><picture><source srcset="assets/suggestions-meaning-dark.png" media="(prefers-color-scheme: dark)"><img class="card-shot" src="assets/suggestions-meaning.png" width="460" height="279" loading="lazy" alt="A paragraph explained in simple English and Hindi."></picture><figcaption>A paragraph in simple English and Hindi.</figcaption></figure>
+          <figure><picture><source srcset="assets/meaning-spelling-dark.png" media="(prefers-color-scheme: dark)"><img class="card-shot" src="assets/meaning-spelling.png" width="360" height="359" loading="lazy" alt="The meaning card for enviroment asks: Did you mean environment? with Yes, fix it and No."></picture><figcaption>A typo: Yes or Tab fixes it.</figcaption></figure>
         </div>
         <p>Meaning languages: English plus Hindi, Gujarati, Marathi, Bengali, Punjabi, Tamil, Telugu, Kannada, Malayalam, Urdu, Spanish, French, German, Arabic, Chinese or Japanese.</p>
 
@@ -398,8 +444,10 @@ sudo apt install ./NikharAI_amd64.deb</code></pre>
           <table>
             <thead><tr><th scope="col">Keys</th><th scope="col">What it does</th></tr></thead>
             <tbody>
-              <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>P</kbd></td><td>Open the panel for the selection. Alternatives in the menu: ⌃⌥R, ⌃⇧Space, ⌥⌘P.</td></tr>
-              <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd></td><td>Open the launcher. Alternatives: ⌃⌥N, or ⌘Space once Spotlight's shortcut is off.</td></tr>
+              <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>P</kbd></td><td>Open the panel for the selection. <a href="#shortcuts-change">Choose other keys</a>.</td></tr>
+              <tr><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd></td><td>Open the launcher. It can also be <kbd>⌘</kbd><kbd>Space</kbd>, once Spotlight's shortcut is off.</td></tr>
+              <tr><th scope="row">2 clicks on a word</th><td>Its meaning opens by itself</td></tr>
+              <tr><th scope="row">3 clicks on a line, or dragging over text</th><td>The card opens by itself</td></tr>
               <tr><th scope="row">On the card</th><td><kbd>Tab</kbd> open Rephrase (Meaning for text you're reading), then apply the recommended version · click any version · <kbd>esc</kbd> or <strong>×</strong> close · drag to move</td></tr>
               <tr><th scope="row">On a word's meaning card</th><td><kbd>Tab</kbd> Yes to <em>Did you mean …?</em> · <kbd>esc</kbd> close · any other key closes it and types in your app</td></tr>
               <tr><th scope="row">In the Ask box</th><td><kbd>↩</kbd> ask (on the Reply tab: draft the reply, or change it) · <kbd>esc</kbd> close</td></tr>
@@ -409,6 +457,14 @@ sudo apt install ./NikharAI_amd64.deb</code></pre>
             </tbody>
           </table>
         </div>
+        <h3 id="shortcuts-change">Choose your own keys and clicks</h3>
+        <ol>
+          <li>Click the wand icon in the menu bar, then <strong>Shortcuts and Clicks…</strong></li>
+          <li>Next to a shortcut, click <strong>Change…</strong> and press the keys you want, for example <kbd>⌃</kbd><kbd>⌥</kbd><kbd>K</kbd>. Hold two of ⌃ ⌥ ⇧ ⌘. NikharAI tells you when an app or macOS needs those keys. The arrow puts the first ones back.</li>
+          <li>Below, choose <strong>2 clicks</strong> or <strong>3 clicks</strong>, and whether dragging over text opens NikharAI too. Or turn <strong>Open by itself when I select text</strong> off, to use only the shortcut.</li>
+        </ol>
+        <p>Changes work at once.</p>
+        <figure><img src="assets/opening.png" width="520" height="322" loading="lazy" alt="Shortcuts and Clicks: the two shortcuts with Change buttons, 2 or 3 clicks, and a switch for dragging."><figcaption>Any keys, and 2 or 3 clicks.</figcaption></figure>
         <p class="tip">On keyboards with Windows labels, <strong>ctrl</strong> is Control (⌃), <strong>start/opt</strong> is Option (⌥) and <strong>alt/cmd</strong> is Command (⌘).</p>
       </section>
 
@@ -418,6 +474,8 @@ sudo apt install ./NikharAI_amd64.deb</code></pre>
         <dl class="settings">
           <dt>When Text Is Selected</dt>
           <dd><em>Suggest Rephrasings</em> (the card, the default), <em>Show the Wand Button</em> (a small button you click to open the panel), or <em>Do Nothing</em> (use the shortcut or launcher). <em>Explain Selected Words</em> turns word meanings on or off.</dd>
+          <dt>Shortcuts and Clicks…</dt>
+          <dd>Any keys for the two shortcuts, and 2 or 3 clicks to open NikharAI. <a href="#shortcuts-change">How</a></dd>
           <dt>Meaning Language</dt>
           <dd>English only, or English plus one of 16 languages. You can also change it right on a meaning card.</dd>
           <dt>Turn Off in <em>app</em></dt>
@@ -543,6 +601,10 @@ sudo apt install ./NikharAI_amd64.deb</code></pre>
       <section id="troubleshooting">
         <h2>Troubleshooting</h2>
         <h3>On a Mac</h3>
+        <details>
+          <summary>My Mac says it can't check NikharAI, or blocks it</summary>
+          <p>That is normal for a free app that isn't notarized by Apple. Follow <a href="#mac-blocked">If your Mac blocks NikharAI</a>: you allow it once in System Settings.</p>
+        </details>
         <details>
           <summary>Nothing appears when I select text</summary>
           <p>Check that NikharAI is on in System Settings › Privacy &amp; Security › Accessibility. In the menu, check <em>When Text Is Selected</em> isn't set to <em>Do Nothing</em>, and that NikharAI isn't turned off for this app. Very short selections (a letter or two) are ignored.</p>
